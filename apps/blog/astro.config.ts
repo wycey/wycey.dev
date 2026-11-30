@@ -87,6 +87,7 @@ export default defineConfig({
       runtime: "cloudflare-binding",
     },
   }),
+  session: false,
   trailingSlash: "never",
   compressHTML: "jsx",
   build: {

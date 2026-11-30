@@ -1,7 +1,7 @@
 {
   "$schema": "./node_modules/wrangler/config-schema.json",
   "name": "wycey-blog",
-  "compatibility_date": "2026-02-25",
+  "compatibility_date": "2026-11-30",
   "compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
   "placement": {
     "mode": "smart"
@@ -14,14 +14,7 @@
   "version_metadata": {
     "binding": "CF_VERSION_METADATA"
   },
-  "previews": {
-    "kv_namespaces": [
-      {
-        "binding": "SESSION",
-        "id": "3dd0f2bed602441dbe4bd50c72599f68"
-      }
-    ]
-  },
+  "previews": {},
   "observability": {
     "logs": {
       "enabled": true,
