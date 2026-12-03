@@ -29,11 +29,9 @@ const MISC_SCALES = ["indigo", "amber"] as const;
 const createColorVars = (color: string, theme: any) => {
   theme.colors[color] ??= {};
 
-  // solid and alpha scale
   for (let i = 1; i <= 12; i++) {
     theme.colors[color][i] = {
       DEFAULT: `var(--color-${color}-${i})`,
-      A: `var(--color-${color}-${i}-A)`,
     };
   }
 };
