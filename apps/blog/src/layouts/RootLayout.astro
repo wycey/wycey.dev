@@ -111,7 +111,7 @@ const jsonLd = {
   />
 
   <link rel="alternate" type="application/rss+xml" title={SITE_NAME} href={new URL(link("/rss.xml"), Astro.site)} />
-  <script type="application/ld+json" is:inline set:html={JSON.stringify(jsonLd)} />
+  <script type="application/ld+json" is:inline set:html={JSON.stringify(jsonLd).replaceAll("<", "\\u003c")} />
 
   <slot name="head" />
 </head>

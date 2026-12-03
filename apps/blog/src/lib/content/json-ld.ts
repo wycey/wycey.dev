@@ -18,6 +18,9 @@ import { parseDate } from "@/lib/content/date";
 import { markdownToReadableString } from "@/lib/content/markdown";
 import { truncateString } from "@/lib/utils/strings";
 
+const OG_IMAGE_WIDTH = "1200px";
+const OG_IMAGE_HEIGHT = "630px";
+
 export const createPublisherSchema = (): Organization => ({
   "@type": "Organization",
   "@id": `${SITE_URL}/#organization`,
@@ -313,14 +316,21 @@ export const createArticleSchema = async (
       publisher: { "@id": `${SITE_URL}/#organization` },
       image: {
         "@type": "ImageObject",
-        url: new URL(`/og/${article.category.id}/${id}.png`, SITE_URL).href,
-        width: "1200px",
-        height: "630px",
+        url: new URL(`/assets/og/${article.category.id}/${id}.png`, SITE_URL)
+          .href,
+        width: OG_IMAGE_WIDTH,
+        height: OG_IMAGE_HEIGHT,
       },
       articleSection: category.data.name,
-      ...(article.tags
+      ...(article.tags.length > 0
         ? {
-            keywords: article.tags.join(", "),
+            keywords: article.tags
+              .map(
+                (tagSlug) =>
+                  category.data.tags?.find((tag) => tag.slug === tagSlug)
+                    ?.name ?? tagSlug,
+              )
+              .join(", "),
           }
         : {}),
     },
@@ -346,7 +356,7 @@ export const createArticleSchema = async (
           item: new URL(
             link("/articles/[category]", {
               params: {
-                category: id,
+                category: article.category.id,
               },
             }),
             SITE_URL,
@@ -388,11 +398,14 @@ export const createHomePageSchema = (
   const pageUrl =
     currentPage === 1
       ? SITE_URL
-      : link("/[...page]", {
-          params: {
-            page: `${currentPage}`,
-          },
-        });
+      : new URL(
+          link("/[...page]", {
+            params: {
+              page: `${currentPage}`,
+            },
+          }),
+          SITE_URL,
+        ).href;
 
   return [
     {
