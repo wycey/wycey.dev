@@ -49,5 +49,23 @@
     "formatter": {
       "quoteStyle": "double"
     }
+  },
+  "overrides": [
+    {
+      "includes": ["**/*.svg"],
+      "linter": {
+        "rules": {
+          "a11y": {
+            "noSvgWithoutTitle": "off"
+          }
+        }
+      }
+    }
+  ],
+  "markdown": {
+    "parser": {
+      "frontmatter": true,
+      "cjkFriendlyEmphasis": true
+    }
   }
 }

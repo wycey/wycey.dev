@@ -71,7 +71,6 @@ const categories = allCategories.map((c) => ({
     <li>
       <a
         href={link("/search")}
-        aria-label="サイト内検索"
         block
         bg="hover:bg-hover"
         text="lg fg-muted hover:fg"
@@ -80,7 +79,8 @@ const categories = allCategories.map((c) => ({
         transition="colors"
         class:list={[Astro.url.pathname === "/search" && "hidden"]}
       >
-        <span block class="i-lucide:search" />
+        <span block class="i-lucide:search" aria-hidden="true" />
+        <span class="sr-only">サイト内検索</span>
       </a>
     </li>
     <li print="hidden">

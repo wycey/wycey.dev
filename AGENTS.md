@@ -53,15 +53,15 @@ Do not use the `aubr` shorthand: it sets `npm_execpath` to `aubr`, so `run-p` (n
 
 Semantic colors based on Radix Colors:
 
-| Alias | Radix Color | Usage |
-|-------|-------------|-------|
-| primary | violet | Main color |
-| secondary | iris | Sub color |
-| info | indigo | Information |
-| warning | amber | Warning |
-| error | red | Error |
-| success | green | Success |
-| base | mauve | Neutral |
+| Alias     | Radix Color | Usage       |
+| --------- | ----------- | ----------- |
+| primary   | violet      | Main color  |
+| secondary | iris        | Sub color   |
+| info      | indigo      | Information |
+| warning   | amber       | Warning     |
+| error     | red         | Error       |
+| success   | green       | Success     |
+| base      | mauve       | Neutral     |
 
 Semantic tokens (`bg`, `border`, `fg`, etc.) are defined in `extendTheme` of `uno.config.ts`.
 

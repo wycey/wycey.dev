@@ -6,7 +6,7 @@ pre-commit:
       glob: "*.{js,ts,cjs,mjs,d.cts,d.mts,jsx,tsx,json,jsonc}"
       run: aubr biome check --write --no-errors-on-unmatched --files-ignore-unknown=true {staged_files}
       stage_fixed: true
-      
+
     textlint:
       root: ./apps/blog
       run: aubr lint --fix {staged_files}

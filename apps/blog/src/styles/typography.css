@@ -19,6 +19,10 @@
     --at-apply: text-inherit;
   }
 
+  li {
+    --at-apply: leading-relaxed;
+  }
+
   ol > li,
   ul > li {
     --at-apply: mt-0 mb-2;
@@ -73,10 +77,6 @@
 
   ol[type="i"] {
     --at-apply: list-lower-roman;
-  }
-
-  li {
-    --at-apply: leading-relaxed;
   }
 
   dt {
@@ -236,6 +236,15 @@
   table {
     --at-apply: w-full table-auto border-collapse my-4;
 
+    th,
+    td {
+      --at-apply: p-2;
+
+      code {
+        --at-apply: bg-transparent px-0 py-0;
+      }
+    }
+
     thead {
       --at-apply: b-border b-b-1;
 
@@ -268,18 +277,12 @@
 
     th,
     td {
-      --at-apply: p-2;
-
       &:first-child {
         --at-apply: pl-4;
       }
 
       &:last-child {
         --at-apply: pr-4;
-      }
-
-      code {
-        --at-apply: bg-transparent px-0 py-0;
       }
     }
   }
@@ -506,6 +509,11 @@
     --at-apply: overflow-x-auto p-0 pt-2 bg-none;
   }
 
+  .callout-title-icon svg,
+  .callout-fold-icon svg {
+    --at-apply: w-4 h-4;
+  }
+
   .callout[data-collapsible="true"] {
     .callout-title {
       --at-apply: cursor-pointer;
@@ -527,11 +535,6 @@
   .callout-title-icon::after,
   .callout-fold-icon::after {
     content: "\200B"; /* Zero-width space to ensure the element is focusable and has a proper size */
-  }
-
-  .callout-title-icon svg,
-  .callout-fold-icon svg {
-    --at-apply: w-4 h-4;
   }
 
   /* rehype-budoux (DIY) */
