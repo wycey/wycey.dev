@@ -1,32 +1,46 @@
 ---
+// colors.css の --color-base-1（ライト / ダーク）に合わせる
+const THEME_COLOR_LIGHT = "#fdfcfd";
+const THEME_COLOR_DARK = "#121113";
 ---
 <meta name="color-scheme" content="light dark" />
+<meta
+  name="theme-color"
+  content={THEME_COLOR_LIGHT}
+  media="(prefers-color-scheme: light)"
+  data-theme-color="light"
+/>
+<meta
+  name="theme-color"
+  content={THEME_COLOR_DARK}
+  media="(prefers-color-scheme: dark)"
+  data-theme-color="dark"
+/>
 
 <script is:inline>
-  const applyTheme = (doc) => {
-    const fromStorage = localStorage.getItem("theme");
+  (() => {
+    let stored = null;
 
-    const meta = doc.querySelector('meta[name="color-scheme"]');
-
-    if (!(meta instanceof HTMLMetaElement)) {
-      throw new Error("Meta element with name 'color-scheme' not found");
+    try {
+      stored = localStorage.getItem("theme");
+    } catch {
+      // ストレージが使えない環境ではシステム設定に従う
     }
 
-    if (fromStorage === "system" || fromStorage === null) {
-      meta.setAttribute("content", "light dark");
+    // light / dark 以外（不正値を含む）はシステム設定に従う
+    if (stored !== "light" && stored !== "dark") return;
 
-      delete doc.documentElement.dataset.theme;
-    } else {
-      meta.setAttribute("content", fromStorage);
+    document.documentElement.dataset.theme = stored;
 
-      doc.documentElement.dataset.theme = fromStorage;
+    document
+      .querySelector('meta[name="color-scheme"]')
+      ?.setAttribute("content", stored);
+
+    for (const meta of document.querySelectorAll("meta[data-theme-color]")) {
+      meta.setAttribute(
+        "media",
+        meta.dataset.themeColor === stored ? "all" : "not all",
+      );
     }
-  };
-
-  applyTheme(document);
-
-  // Apply theme when navigating (SPA)
-  document.addEventListener("astro:before-swap", (e) => {
-    applyTheme(e.newDocument);
-  });
+  })();
 </script>
