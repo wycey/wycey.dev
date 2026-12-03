@@ -166,8 +166,9 @@ const { words, minutesText } = await getReadingTime(article.body);
           <p class="whitespace-nowrap" data-pagefind-filter="author">{author.data.name}</p>
         </a>
         <div w="px" min-h="0" bg="border" rounded="full" />
+        <div flex flex-wrap items="stretch" gap="2">
         <IconChip class="text-fg-muted" icon="i-lucide:folder" applyGap={false}>
-          <div ml="2">
+          <div ml="1">
             <TagItem
               href={
                 link("/articles/[category]", {
@@ -181,18 +182,24 @@ const { words, minutesText } = await getReadingTime(article.body);
         </IconChip>
         {
           tags.length > 0 &&
-            <IconChip class="text-fg-muted" icon="i-lucide:hash" applyGap={false}>
-              <div flex items="center" gap="4" ml="2">
+              <div flex items="stretch" gap="2" class="flex-wrap">
                 {tags.map(tag => (
-                  <>
-                    <TagItem>
-                      <span data-pagefind-filter="tags">{tag.name}</span>
-                    </TagItem>
-                  </>
+                  <span
+                    flex
+                    items="center"
+                    px="3"
+                    text="sm fg-muted"
+                    border="1 border-subtle"
+                    rounded="2"
+                    class="whitespace-nowrap"
+                    data-pagefind-filter="tags"
+                  >
+                    <span class="i-lucide:hash mr-1" />
+                    {tag.name}</span>
                 ))}
               </div>
-            </IconChip>
         }
+        </div>
         <div flex-auto />
         <div
           flex
