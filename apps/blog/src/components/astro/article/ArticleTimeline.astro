@@ -1,6 +1,12 @@
 ---
 import type { CollectionEntry } from "astro:content";
-import { parseDate } from "@/lib/content/date";
+import { link } from "astro-typed-links/link";
+import {
+  formatMonthDay,
+  getYear,
+  isValidDate,
+  parseDate,
+} from "@/lib/content/date";
 
 // Custom article timeline based on Fuwari Astro theme
 // MIT License, Copyright (c) 2024 saicaca
@@ -14,9 +20,9 @@ const formatDate = (dateString: string | undefined) => {
 
   const date = parseDate(dateString);
 
-  if (!date.isValid()) return dateString;
+  if (!isValidDate(date)) return dateString;
 
-  return date.format("M月D日");
+  return formatMonthDay(date);
 };
 
 const { articles } = Astro.props;
@@ -29,7 +35,7 @@ const groupedKeyValue = articles.reduce(
 
     if (!publishedAt) return acc;
 
-    const year = publishedAt.year();
+    const year = getYear(publishedAt);
 
     if (!acc[year]) {
       acc[year] = [];
@@ -72,26 +78,26 @@ const groups = Object.keys(groupedKeyValue)
       </div>
         {articles.map((article) => (
           <a
-            href={`/articles/${article.data.category.id}/${article.id}`}
-            aria-label={article.data.title}
+            href={link("/articles/[category]/[slug]", {
+              params: { category: article.data.category.id, slug: article.id },
+            })}
             block="!"
             w="full"
-            h="10"
+            min-h="10"
             rounded="2"
             transition
             bg="hover:primary-bg-hover active:primary-bg-active"
             text="hover:primary-fg-solid"
             class="group"
           >
-            <div flex items="center" justify="start" h="full">
+            <div flex items="center" justify="start" min-h="10">
               <p w="20% md:15%" transition text="sm right fg-muted" tabular-nums>
                 {formatDate(article.data.publishedAt)}
               </p>
 
               <div
-                class="dashed-line"
+                class="dashed-line self-stretch"
                 w="20% md:15%"
-                h="full"
                 relative
                 flex
                 items="center"
@@ -115,11 +121,10 @@ const groups = Object.keys(groupedKeyValue)
                 max-w="md:65%"
                 pr="8"
                 transition="all"
-                text="left ellipsis"
+                text="left"
                 font="bold"
                 group-hover="translate-x-0.5"
-                overflow="hidden"
-                class="whitespace-nowrap"
+                class="line-clamp-2 text-pretty"
               >
                 {article.data.title}
               </h3>
@@ -129,10 +134,3 @@ const groups = Object.keys(groupedKeyValue)
     </>
   ))}
 </div>
-
-<style>
-  h2, h3 {
-    font-kerning: normal;
-    font-variant-east-asian: proportional-width;
-  }
-</style>

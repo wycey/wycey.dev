@@ -48,7 +48,7 @@ export const getSortedArticles = async ({
 
     if (!publishedAt) return false;
 
-    if (!publishedAt.isBefore(dateNow())) return false;
+    if (publishedAt >= dateNow()) return false;
 
     return filterPredicate(article);
   });
@@ -66,7 +66,7 @@ export const getSortedArticles = async ({
       ? parseDate(b.data.publishedAt)
       : undefined;
 
-    return (dateB?.valueOf() ?? 0) - (dateA?.valueOf() ?? 0);
+    return (dateB?.getTime() ?? 0) - (dateA?.getTime() ?? 0);
   });
 
   for (let i = 1; i < sortedArticles.length; i++) {

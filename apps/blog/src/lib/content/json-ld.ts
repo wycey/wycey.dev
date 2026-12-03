@@ -1,7 +1,6 @@
 import { getImage } from "astro:assets";
 import { type CollectionEntry, getEntry } from "astro:content";
 import { link } from "astro-typed-links/link";
-import type { Dayjs } from "dayjs";
 import type {
   AboutPage,
   BlogPosting,
@@ -270,7 +269,7 @@ export const createCategoriesSchema = (
 
 export const createArticleSchema = async (
   { id, data: article, body }: CollectionEntry<"articles">,
-  updatedAt: Dayjs,
+  updatedAt: Date,
 ): Promise<[BlogPosting, BreadcrumbList, CollectionPage, WebSite]> => {
   const author = await getEntry(article.author);
   const category = await getEntry(article.category);

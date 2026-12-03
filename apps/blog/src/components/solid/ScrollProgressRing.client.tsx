@@ -1,8 +1,6 @@
 /* @jsxImportSource solid-js */
 
-import gsap from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { type JSX, onCleanup, onMount } from "solid-js";
+import type { JSX } from "solid-js";
 
 const RADIUS = 14;
 const CIRCUMFERENCE = 2 * Math.PI * RADIUS;
@@ -10,32 +8,6 @@ const SVG_SIZE = 34;
 const CENTER = SVG_SIZE / 2;
 
 export const ScrollProgressRing = (props: { children: JSX.Element }) => {
-  let progressRef!: SVGCircleElement;
-
-  onMount(() => {
-    gsap.registerPlugin(ScrollTrigger);
-
-    const tween = gsap.fromTo(
-      progressRef,
-      { attr: { "stroke-dashoffset": CIRCUMFERENCE } },
-      {
-        attr: { "stroke-dashoffset": 0 },
-        ease: "none",
-        scrollTrigger: {
-          trigger: "#article",
-          start: "top top",
-          end: "bottom bottom",
-          scrub: 0.2,
-        },
-      },
-    );
-
-    onCleanup(() => {
-      tween.scrollTrigger?.kill();
-      tween.kill();
-    });
-  });
-
   return (
     <span class="relative inline-flex items-center justify-center size-[1em]">
       <svg
@@ -57,7 +29,7 @@ export const ScrollProgressRing = (props: { children: JSX.Element }) => {
           class="opacity-15"
         />
         <circle
-          ref={progressRef}
+          class="scroll-progress-ring"
           cx={CENTER}
           cy={CENTER}
           r={RADIUS}

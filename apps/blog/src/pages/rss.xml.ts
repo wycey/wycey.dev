@@ -39,7 +39,7 @@ export const GET: APIRoute = async (context) => {
             },
           }),
           ...(article.data.publishedAt && {
-            pubDate: parseDate(article.data.publishedAt).toDate(),
+            pubDate: parseDate(article.data.publishedAt),
           }),
           customData: `<language>ja</language>`,
           enclosure: {

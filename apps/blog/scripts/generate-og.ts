@@ -4,7 +4,7 @@ import { promisify } from "node:util";
 import { zstdDecompress } from "node:zlib";
 import matter from "gray-matter";
 import { parse as parseYaml } from "yaml";
-import { parseDate } from "@/lib/content/date";
+import { formatDate, parseDate } from "@/lib/content/date";
 import { getFirstHeading, getReadingTime } from "@/lib/content/markdown";
 import {
   articlesSchema,
@@ -159,7 +159,7 @@ const getArticleOgImageProps = async (
     authorId: article.author.id,
     categoryName: category.name,
     categoryId: article.category.id,
-    publishedAt: parseDate(article.publishedAt).format("YYYY/MM/DD"),
+    publishedAt: formatDate(parseDate(article.publishedAt)),
     words,
     tags: article.tags.map(getTag).filter(Boolean),
     images,
