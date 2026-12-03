@@ -1,6 +1,5 @@
 # General Code Guidelines Instructions
 
-- Always verify information before presenting it. Do not make assumptions or speculate without clear evidence.
 - Make changes file by file and allow for review of mistakes.
 - Don't suggest whitespace changes or summarize changes made.
 - Only implement changes explicitly requested; do not invent changes.
@@ -39,12 +38,12 @@ Do not use the `aubr` shorthand: it sets `npm_execpath` to `aubr`, so `run-p` (n
 - **CSS**: UnoCSS (not Tailwind)
   - `presetWind4` base (Tailwind 4-compatible utilities)
   - `presetAttributify` enabled (utilities can be written as HTML attributes)
-  - `presetRadix` color system (Radix Colors)
+  - Radix Colors-based semantic color scales, built in `extendTheme` of `uno.config.ts` (no `presetRadix`)
   - `presetIcons` for icons (Lucide)
   - `presetAnimations` for animations (Tailwind Animations)
   - Dark mode: toggled via `.dark` class
   - Caveat: `opacity="0"` and some attributes which cause TypeScript errors does not work in attributify mode; use `class="..."` instead in those cases
-- **UI components**: Astro, shadcn/ui (radix-nova style, React-based), Solid.js for own components as possible
+- **UI components**: Astro, shadcn/ui (`base-vega` style, React-based), Solid.js for own components as possible
   - Astro component path: `@/components/astro`
   - React & shadcn/ui-related component path: `@/components/react` (Make sure to suffix with `.client.tsx` if the component is used in Astro files)
   - Own component path: `@/components/solid` (Make sure to suffix with `.client.tsx` with same reason as React components)
@@ -80,9 +79,9 @@ Article URL pattern: `/articles/<category-id>/<article-slug>`
 ## Lint / Formatting
 
 - **Biome**: Formatting + linting (extends `@wycey/biome-config/base`)
+  - Always pass `--reporter concise` when running Biome lint (e.g. `biome check --reporter concise .`)
 - **textlint**: Japanese content proofreading (`content/**/*.{md,mdx}`)
 
 ## MCP Usage
 
-- Try to use **serena** for code inspection, use search tool such as grep as a fallback.
-- Try to use **agent-browser** to see what the current Web UI looks like.
+- Use **playwright** to see what the current Web UI looks like.
