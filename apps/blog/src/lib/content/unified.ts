@@ -1,6 +1,8 @@
 /** biome-ignore-all lint/suspicious/noExplicitAny: Uses untyped keys to store original nodes */
 
-import { exec } from "node:child_process";
+import { execFile } from "node:child_process";
+import { basename, dirname } from "node:path";
+import { promisify } from "node:util";
 import { loadDefaultJapaneseParser } from "budoux";
 import type * as hast from "hast";
 import { h } from "hastscript";
@@ -10,6 +12,7 @@ import type { Plugin } from "unified";
 import { EXIT, SKIP, visit } from "unist-util-visit";
 
 const budouxParser = loadDefaultJapaneseParser();
+const execFileAsync = promisify(execFile);
 
 export const remarkHeading1ToTitle: Plugin<[], mdast.Root> =
   () =>
@@ -45,44 +48,148 @@ export const remarkLastModified: Plugin<[], mdast.Root> =
     }
 
     const filepath = file.history[0];
-    const command = `git log -1 --pretty="format:%cI" "${filepath}"`;
 
-    file.data.astro.frontmatter.lastModified = await new Promise(
-      (resolve, reject) =>
-        exec(command, (error, stdout) => {
-          if (error) {
-            const contextualError = new Error(
-              `Failed to retrieve last modified date via git log for file "${filepath}": ${error.message}`,
-            );
+    try {
+      // コンテンツはサブモジュールなので、親リポジトリではなくファイルのあるディレクトリで git を実行する
+      const { stdout } = await execFileAsync(
+        "git",
+        ["log", "-1", "--format=%cI", "--", basename(filepath)],
+        { cwd: dirname(filepath) },
+      );
 
-            (contextualError as any).cause = error;
+      file.data.astro.frontmatter.lastModified = stdout.trim();
+    } catch (error) {
+      const contextualError = new Error(
+        `Failed to retrieve last modified date via git log for file "${filepath}": ${error instanceof Error ? error.message : String(error)}`,
+      );
 
-            reject(contextualError);
-          } else {
-            resolve(stdout.trim());
-          }
-        }),
-    );
+      (contextualError as any).cause = error;
+
+      throw contextualError;
+    }
   };
 
 export interface RemarkRevertTextDirectiveOptions {
   allowedNames?: string[];
 }
 
+const CONTAINER_DIRECTIVE_FENCE_REGEX = /^\s*:{3,}\s*$/;
+
+const sliceSource = (source: string, node: mdast.Nodes) => {
+  const start = node.position?.start.offset;
+  const end = node.position?.end.offset;
+
+  return start === undefined || end === undefined
+    ? undefined
+    : source.slice(start, end);
+};
+
+// ディレクティブ記法のうち label の中身だけをそのまま描画し、前後は原文のテキストに戻す
+const revertInlineDirective = (
+  source: string,
+  node: mdast.TextDirective | mdast.LeafDirective,
+): mdast.PhrasingContent[] => {
+  const nodeStart = node.position?.start.offset;
+  const nodeEnd = node.position?.end.offset;
+  const firstChild = node.children[0]?.position?.start.offset;
+  const lastChild = node.children.at(-1)?.position?.end.offset;
+
+  if (
+    nodeStart === undefined ||
+    nodeEnd === undefined ||
+    firstChild === undefined ||
+    lastChild === undefined
+  ) {
+    return [
+      {
+        type: "text",
+        value: sliceSource(source, node) ?? `:${node.name}`,
+      },
+    ];
+  }
+
+  return [
+    { type: "text", value: source.slice(nodeStart, firstChild) },
+    ...node.children,
+    { type: "text", value: source.slice(lastChild, nodeEnd) },
+  ];
+};
+
+const revertContainerDirective = (
+  source: string,
+  node: mdast.ContainerDirective,
+): mdast.RootContent[] => {
+  const raw = sliceSource(source, node);
+  const children = node.children.filter(
+    (child) =>
+      !(child.data as { directiveLabel?: boolean } | undefined)?.directiveLabel,
+  );
+
+  if (raw === undefined) return children;
+
+  const lines = raw.split("\n");
+  const closingLine = lines.length > 1 ? lines.at(-1) : undefined;
+  const hasClosingFence =
+    closingLine !== undefined &&
+    CONTAINER_DIRECTIVE_FENCE_REGEX.test(closingLine);
+
+  return [
+    { type: "paragraph", children: [{ type: "text", value: lines[0].trim() }] },
+    ...children,
+    ...(hasClosingFence
+      ? [
+          {
+            type: "paragraph" as const,
+            children: [{ type: "text" as const, value: closingLine.trim() }],
+          },
+        ]
+      : []),
+  ];
+};
+
+export interface RemarkRevertTextDirectiveOptions {
+  allowedNames?: string[];
+}
+
+// 許可していない名前のディレクティブ(12:30 や std:cout[x] など)を原文どおりの表示に戻す
 export const remarkRevertTextDirective: Plugin<
   [RemarkRevertTextDirectiveOptions],
   mdast.Root
 > =
   ({ allowedNames = [] }) =>
-  (tree) => {
-    visit(tree, "textDirective", (node, index, parent) => {
+  (tree, file) => {
+    const source = String(file);
+
+    visit(tree, (node, index, parent) => {
+      if (
+        node.type !== "textDirective" &&
+        node.type !== "leafDirective" &&
+        node.type !== "containerDirective"
+      )
+        return;
+
       if (allowedNames.includes(node.name) || index === undefined || !parent)
         return;
 
-      parent.children.splice(index, 1, {
-        type: "text",
-        value: `:${node.name}`,
-      });
+      let replacement: mdast.RootContent[];
+
+      if (node.type === "textDirective") {
+        replacement = revertInlineDirective(source, node);
+      } else if (node.type === "leafDirective") {
+        replacement = [
+          {
+            type: "paragraph",
+            children: revertInlineDirective(source, node),
+          },
+        ];
+      } else {
+        replacement = revertContainerDirective(source, node);
+      }
+
+      parent.children.splice(index, 1, ...(replacement as any[]));
+
+      // 差し替えた子ノードに含まれる入れ子のディレクティブも処理する
+      return index;
     });
   };
 
@@ -206,6 +313,9 @@ export const rehypeBudoux: Plugin<[RehypeBudouxOptions], hast.Root> = ({
         parent.properties ??= {};
         parent.properties.dataBudoux = true;
       }
+
+      // 挿入したノードを再度走査しない
+      return [SKIP, index + parsedNode.length];
     });
   };
 };
