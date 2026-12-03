@@ -125,15 +125,14 @@ export const MultiSelect = ({
       overflow="visible"
     >
       <div
+        data-slot="input-group"
         rounded="2"
         border="px border"
-        outline="none"
         min-h="8"
         p="x-3 y-2"
         text="sm"
-        ring="focus-within:3"
         transition="shadow,colors"
-        className="group focus-within:border-border-hover"
+        className="group has-[[data-slot=input-group-control]:focus-visible]:border-border-hover"
       >
         <div flex gap="1" className="flex-wrap">
           {selected.map((item) => (
@@ -143,8 +142,6 @@ export const MultiSelect = ({
                 type="button"
                 ml="1"
                 rounded="full"
-                outline="none"
-                ring="offset-bg focus:2 focus:offset-2"
                 onKeyDown={(e) => {
                   if (e.key === "Enter") {
                     handleUnselect(item);
@@ -171,8 +168,7 @@ export const MultiSelect = ({
             placeholder={placeholder}
             flex="1"
             bg="transparent"
-            outline="none"
-            ring="0"
+            data-slot="input-group-control"
             className="placeholder:text-fg-muted"
           />
         </div>

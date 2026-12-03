@@ -33,8 +33,6 @@ function NativeSelect({
         rounded="2 data-[size=sm]:[min(0.25rem,10px)]"
         border="px border"
         select="none"
-        outline="none"
-        ring="focus-visible:3"
         transition="shadow,colors"
         className="placeholder:text-fg-muted appearance-none disabled:pointer-events-none disabled:cursor-not-allowed"
         {...props}

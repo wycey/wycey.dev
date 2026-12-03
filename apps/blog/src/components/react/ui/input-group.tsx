@@ -20,9 +20,7 @@ function InputGroup({ className, ...props }: ComponentProps<"div">) {
       items="center"
       rounded="2"
       bg="bg-normal has-disabled:bg-subtle"
-      border="px border focus-visible:border-hover has-[[data-slot=input-group-control]:focus-visible]:border-hover in-data-[slot=combobox-content]:focus-within:inherit"
-      ring="in-data-[slot=combobox-content]:focus-within:0 has-[[data-slot=input-group-control]:focus-visible]:3"
-      outline="none"
+      border="px border has-[[data-slot=input-group-control]:focus-visible]:border-hover"
       transition="colors"
       className={cn(
         "relative has-disabled:opacity-50 has-[>[data-align=block-start]]:flex-col has-[>[data-align=block-end]]:flex-col group/input-group",
@@ -137,7 +135,6 @@ function InputGroupInput({ className, ...props }: ComponentProps<"input">) {
       bg="transparent disabled:transparent"
       border="0"
       shadow="none"
-      ring="0 focus-visible:0"
       rounded="none"
       className={cn(className)}
       {...props}
@@ -158,7 +155,6 @@ function InputGroupTextarea({
       resize="none"
       border="0"
       shadow="none"
-      ring="0 focus-visible:0"
       rounded="none"
       className={cn(className)}
       {...props}

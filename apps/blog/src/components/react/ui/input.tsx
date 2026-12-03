@@ -18,10 +18,8 @@ function Input({ className, type, ...props }: ComponentProps<"input">) {
       items="center"
       rounded="2"
       bg="bg-normal disabled:bg-subtle"
-      border="px border focus-visible:border-hover file:0"
-      outline="none"
+      border="px border file:0"
       transition="colors"
-      ring="focus-visible:3"
       className={cn(
         "disabled:pointer-events-none disabled:cursor-not-allowed disabled:opacity-50",
         className,

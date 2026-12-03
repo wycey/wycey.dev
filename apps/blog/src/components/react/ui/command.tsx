@@ -1,13 +1,6 @@
 import { Command as CommandPrimitive } from "cmdk";
-import type { ComponentProps, ReactNode } from "react";
+import type { ComponentProps } from "react";
 import { cn } from "@/lib/utils/classnames";
-import {
-  Dialog,
-  DialogContent,
-  DialogDescription,
-  DialogHeader,
-  DialogTitle,
-} from "./dialog";
 import { InputGroup, InputGroupAddon } from "./input-group";
 
 function Command({
@@ -30,40 +23,6 @@ function Command({
   );
 }
 
-function CommandDialog({
-  title = "Command Palette",
-  description = "Search for a command to run...",
-  children,
-  className,
-  showCloseButton = false,
-  ...props
-}: Omit<ComponentProps<typeof Dialog>, "children"> & {
-  title?: string;
-  description?: string;
-  className?: string;
-  showCloseButton?: boolean;
-  children: ReactNode;
-}) {
-  return (
-    <Dialog {...props}>
-      <DialogHeader className="sr-only">
-        <DialogTitle>{title}</DialogTitle>
-        <DialogDescription>{description}</DialogDescription>
-      </DialogHeader>
-      <DialogContent
-        rounded="4!"
-        translate-y="0"
-        overflow="hidden"
-        p="0"
-        className={cn("top-1/3", className)}
-        showCloseButton={showCloseButton}
-      >
-        {children}
-      </DialogContent>
-    </Dialog>
-  );
-}
-
 function CommandInput({
   className,
   ...props
@@ -81,7 +40,6 @@ function CommandInput({
           data-slot="command-input"
           w="full"
           text="sm"
-          outline="none"
           className={cn(
             "disabled:cursor-not-allowed disabled:opacity-50",
             className,
@@ -218,7 +176,6 @@ function CommandShortcut({ className, ...props }: ComponentProps<"span">) {
 
 export {
   Command,
-  CommandDialog,
   CommandEmpty,
   CommandGroup,
   CommandInput,

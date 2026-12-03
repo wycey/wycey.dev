@@ -58,7 +58,7 @@ export function BreadcrumbDropdownItem({
           gap="2"
           items="center"
           cursor="pointer"
-          outline="none"
+          rounded="1"
           text="hover:fg"
           transition="colors"
         >
