@@ -32,6 +32,10 @@ import { SearchResultCard } from "./SearchResultCard";
 
 const RESULTS_PER_PAGE = 10;
 
+// withDefault に毎回新しい配列を渡すと参照が変わり、検索が再実行され続けるため定数にする
+const DEFAULT_SORT: [PagefindSort, PagefindSortOrder] = ["updatedAt", "desc"];
+const EMPTY_SELECTION: never[] = [];
+
 const sortLabels: Record<string, string> = {
   "updatedAt:desc": "更新日時 (新しい順)",
   "updatedAt:asc": "更新日時 (古い順)",
@@ -68,6 +72,7 @@ const parseAsSorting = createParser({
   serialize(value) {
     return `${value[0]}:${value[1]}`;
   },
+  eq: (a, b) => a[0] === b[0] && a[1] === b[1],
 });
 
 const SearchAreaInner = ({
@@ -81,14 +86,14 @@ const SearchAreaInner = ({
     "author",
     parseAsNativeArrayOf(
       parseAsStringLiteral(Object.keys(allAuthors)),
-    ).withDefault([]),
+    ).withDefault(EMPTY_SELECTION),
   );
 
   const [categories, setCategories] = useQueryState(
     "category",
     parseAsNativeArrayOf(
       parseAsStringLiteral(Object.keys(allCategories)),
-    ).withDefault([]),
+    ).withDefault(EMPTY_SELECTION),
   );
 
   const [tags, setTags] = useQueryState(
@@ -99,7 +104,7 @@ const SearchAreaInner = ({
           (category) => category.data.tags?.map((tag) => tag.slug) ?? [],
         ),
       ),
-    ).withDefault([]),
+    ).withDefault(EMPTY_SELECTION),
   );
 
   const [tagMatching, setTagMatching] = useQueryState(
@@ -109,7 +114,7 @@ const SearchAreaInner = ({
 
   const [sort, setSort] = useQueryState(
     "sort",
-    parseAsSorting.withDefault(["updatedAt", "desc"]),
+    parseAsSorting.withDefault(DEFAULT_SORT),
   );
 
   const authorItems = useMemo(
@@ -398,8 +403,13 @@ const SearchAreaInner = ({
                     setCategories(items.map((i) => i.value));
 
                     const newCatIds = items.map((i) => i.value);
+                    // カテゴリ未選択時は availableTagItems と同様に全カテゴリのタグを有効とみなす
+                    const scopeCatIds =
+                      newCatIds.length > 0
+                        ? newCatIds
+                        : Object.keys(allCategories);
                     const validTagSlugs = new Set(
-                      newCatIds.flatMap(
+                      scopeCatIds.flatMap(
                         (catId) =>
                           allCategories[catId]?.data.tags?.map((t) => t.slug) ??
                           [],

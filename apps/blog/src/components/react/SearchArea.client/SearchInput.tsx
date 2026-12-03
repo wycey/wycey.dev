@@ -1,4 +1,4 @@
-import { type ComponentProps, useEffect, useState } from "react";
+import { type ComponentProps, useEffect, useRef, useState } from "react";
 import {
   InputGroup,
   InputGroupAddon,
@@ -45,6 +45,10 @@ export const SearchInput = ({
 
   const [count, setCount] = useState<number>(0);
 
+  const latestQueryRef = useRef(query);
+
+  latestQueryRef.current = query;
+
   const processSearch = async (query: string) => {
     if (status !== "success" || query.trim() === "") return;
 
@@ -53,7 +57,8 @@ export const SearchInput = ({
       ...(sort && { sort: { [sort[0]]: sort[1] } }),
     });
 
-    if (search === null) return;
+    // 検索中にクエリが変わった（空に戻された）場合は古い結果を反映しない
+    if (search === null || latestQueryRef.current !== query) return;
 
     setCount(search.results.length);
     onSearch?.(search.results);
@@ -65,6 +70,7 @@ export const SearchInput = ({
       processSearch(query);
     } else {
       setCount(0);
+      onSearch?.([]);
     }
   }, [filters, sort, query, status]);
 
@@ -88,7 +94,9 @@ export const SearchInput = ({
         </InputGroupAddon>
       </InputGroup>
       <p text="sm error-fg-solid" mt="2" className="whitespace-pre-wrap">
-        {error ? `Failed to load search module: ${JSON.stringify(error)}` : ""}
+        {error
+          ? `Failed to load search module: ${error instanceof Error ? error.message : String(error)}`
+          : ""}
       </p>
     </>
   );

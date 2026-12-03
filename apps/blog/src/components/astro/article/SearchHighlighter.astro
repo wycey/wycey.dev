@@ -21,6 +21,9 @@
     for (let node = walker.nextNode(); node; node = walker.nextNode()) {
       const text = node.textContent?.toLowerCase() ?? "";
 
+      // 小文字化で長さが変わる文字を含むとオフセットがずれるので除外する
+      if (text.length !== node.textContent?.length) continue;
+
       for (const term of terms) {
         for (
           let index = text.indexOf(term);
