@@ -23,6 +23,18 @@
     --at-apply: leading-relaxed;
   }
 
+  p,
+  li,
+  dd,
+  blockquote {
+    text-wrap: pretty;
+
+    /* 文節単位で改行する。本文は BudouX の対象外なので競合しない */
+    @supports (word-break: auto-phrase) {
+      word-break: auto-phrase;
+    }
+  }
+
   ol > li,
   ul > li {
     --at-apply: mt-0 mb-2;
@@ -121,10 +133,10 @@
   h4,
   h5,
   h6 {
-    --at-apply: "scroll-mt-16 line-height-[2.0] font-bold";
+    --at-apply: "line-height-[2.0] font-bold";
 
     a[data-autolink] {
-      --at-apply: inline-block relative inset-0 left--8 mr--8 w-8 no-underline;
+      --at-apply: inline-block relative top-1 ml-2 no-underline;
 
       span.icon {
         --at-apply: opacity-0 transition-opacity;
@@ -167,10 +179,9 @@
   }
 
   a {
-    --at-apply: "text-primary-fg-solid font-medium underline underline-offset-4 transition-colors decoration-transparent hover:decoration-current focus:decoration-current";
+    --at-apply: "text-primary-fg-solid font-medium underline underline-offset-4 transition-colors decoration-transparent hover:decoration-current focus-visible:decoration-current";
 
     word-break: keep-all;
-    text-justify: inter-character;
 
     span[data-external-link-icon] {
       --at-apply: "inline-block i-lucide:arrow-up-right align-mid mr-0.5";
@@ -233,12 +244,22 @@
     --at-apply: overflow-x-auto;
   }
 
+  /* rehypeTableWrapper */
+
+  .table-wrapper {
+    --at-apply: my-4 overflow-x-auto;
+
+    overscroll-behavior-x: contain;
+  }
+
   table {
-    --at-apply: w-full table-auto border-collapse my-4;
+    --at-apply: w-full table-auto border-collapse;
 
     th,
     td {
       --at-apply: p-2;
+
+      font-variant-numeric: tabular-nums;
 
       code {
         --at-apply: bg-transparent px-0 py-0;
@@ -313,7 +334,7 @@
   /* remark-rehype */
 
   [data-footnote-ref] {
-    --at-apply: mr-0 0.5 scroll-mt-24;
+    --at-apply: mr-0 0.5;
   }
 
   [data-footnote-ref]::before {
@@ -340,16 +361,50 @@
     --at-apply: decoration-none ml-2;
   }
 
+  .footnote-popover {
+    --at-apply: "m-0 p-3 text-sm text-fg bg-bg-subtle b-1 b-border rounded-2 shadow-lg";
+
+    inset: auto;
+    position-area: bottom span-all;
+    justify-self: anchor-center;
+    margin-block: 0.5rem;
+    inline-size: max-content;
+    max-inline-size: min(24rem, calc(100vw - 2rem));
+    position-try-fallbacks: flip-block;
+
+    @media (width < 40rem) {
+      justify-self: center;
+    }
+
+    p {
+      --at-apply: m-0;
+    }
+  }
+
+  .footnote-popover-jump {
+    --at-apply: block mt-2 text-xs text-fg-muted;
+  }
+
+  @media print {
+    .footnote-popover {
+      display: none;
+    }
+  }
+
   /* rehype-og-card */
 
   .og-card-container {
     --at-apply: "w-full my-4 transition-colors bg-bg hover:bg-bg-subtle b-border b-1 rounded-2";
+
+    container-type: inline-size;
+    content-visibility: auto;
+    contain-intrinsic-size: auto 8rem;
   }
 
   .og-card-container a {
     --at-apply: "grid grid-cols-[1fr_calc(116px+var(--spacing)*3)] gap-4 decoration-none";
 
-    @media (min-width: 75ch) {
+    @container (min-width: 36rem) {
       grid-template-columns: 1fr calc(220px + var(--spacing) * 6);
     }
   }
@@ -382,7 +437,7 @@
   .og-card-image-container {
     --at-apply: col-2 aspect-square;
 
-    @media (min-width: 75ch) {
+    @container (min-width: 36rem) {
       aspect-ratio: 1.91;
     }
   }
@@ -450,47 +505,31 @@
   .callout {
     --at-apply: w-full my-2 p-4 rounded-2 overflow-hidden;
 
-    mix-blend-mode: darken;
-
-    background-color: var(--callout-bg, theme("colors.primary.bg"));
-
-    &::details-content {
-      transition:
-        height 0.4s,
-        opacity 0.4s,
-        content-visibility 0.4s allow-discrete;
-    }
-
-    @media (prefers-color-scheme: dark) {
-      mix-blend-mode: lighten;
-
-      background-color: rgb(
-        from var(--callout-bg, theme("colors.primary.bg")) r g b /
-        25%
-      );
-    }
+    background-color: light-dark(
+      var(--callout-bg, theme("colors.primary.bg")),
+      color-mix(
+        in oklab,
+        var(--callout-bg, theme("colors.primary.bg")) 25%,
+        transparent
+      )
+    );
   }
 
   .callout-title {
     --at-apply: flex items-start gap-2;
 
-    mix-blend-mode: darken;
-
-    color: color-mix(
-      in oklab,
-      var(--callout-fg, theme("colors.primary.bg.solid")),
-      black 20%
-    );
-
-    @media (prefers-color-scheme: dark) {
-      mix-blend-mode: lighten;
-
-      color: color-mix(
+    color: light-dark(
+      color-mix(
+        in oklab,
+        var(--callout-fg, theme("colors.primary.bg.solid")),
+        black 20%
+      ),
+      color-mix(
         in oklab,
         var(--callout-fg, theme("colors.primary.bg.solid")),
         white 40%
-      );
-    }
+      )
+    );
 
     ::-webkit-details-marker {
       --at-apply: hidden;
@@ -535,13 +574,6 @@
   .callout-title-icon::after,
   .callout-fold-icon::after {
     content: "\200B"; /* Zero-width space to ensure the element is focusable and has a proper size */
-  }
-
-  /* rehype-budoux (DIY) */
-
-  [data-budoux] {
-    word-break: keep-all;
-    overflow-wrap: anywhere;
   }
 
   /* typst.ts */

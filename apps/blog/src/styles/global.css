@@ -13,6 +13,12 @@
   line-break: strict;
   overflow-wrap: anywhere;
   scrollbar-gutter: stable both-edges;
+  scrollbar-color: theme("colors.base.border") transparent;
+  accent-color: theme("colors.primary.bg.solid");
+  caret-color: theme("colors.primary.fg.solid");
+  --sticky-heading-offset: 4rem;
+  timeline-scope: --article-progress;
+  scroll-padding-block-start: var(--sticky-heading-offset);
   interpolate-size: allow-keywords;
   /* biome-ignore lint/a11y/useGenericFontNames: -apple-system-body is a special value to support Dynamic Type in macOS / iOS. */
   font: -apple-system-body;
@@ -30,6 +36,11 @@
   font-weight: bolder;
 }
 
+:where(h1, h2, h3, h4, h5, h6) {
+  font-kerning: normal;
+  font-variant-east-asian: proportional-width;
+}
+
 :where(dd) {
   margin-inline-start: unset;
 }
@@ -40,8 +51,33 @@
 }
 
 @media print {
+  /* 背景は印刷されないので、手動ダークテーマでも常にライトで印刷する */
+  :root,
+  :root[data-theme] {
+    color-scheme: light !important;
+  }
+
   :where(pre) {
     text-wrap-mode: unset;
+  }
+
+  :where(figure, pre, blockquote, tr, .callout) {
+    break-inside: avoid;
+  }
+
+  :where(h1, h2, h3, h4, h5, h6) {
+    break-after: avoid;
+  }
+
+  /* sticky のままだと全ページに見出しが繰り返される */
+  :where(.prose h2) {
+    position: static;
+  }
+
+  :where(.prose a[href^="http"])::after {
+    content: " (" attr(href) ")";
+    font-size: 0.85em;
+    overflow-wrap: anywhere;
   }
 }
 
@@ -70,6 +106,10 @@
     overflow: clip;
     opacity: 0;
     height: 0;
+    transition:
+      height 0.4s,
+      opacity 0.4s,
+      content-visibility 0.4s allow-discrete;
   }
 
   &[open]::details-content {
@@ -118,23 +158,101 @@
 
 /* Custom Global Styles */
 
-*,
-*::before,
-*::after {
-  --at-apply: border-border-subtle border-solid outline-none
-    "ring-primary-focusRing/30%";
-
-  :focus-visible {
-    --at-apply: ring-3 outline-none;
+/* ページ遷移のクロスフェード。未対応ブラウザでは何も起きない */
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition {
+    navigation: auto;
   }
 }
 
-:-moz-focusring {
-  outline: none !important;
+body > header {
+  view-transition-name: site-header;
 }
 
-*::placeholder {
-  --at-apply: text-primary-border;
+*,
+*::before,
+*::after {
+  --at-apply: border-border-subtle border-solid;
+}
+
+/* フォーカスリング: 細いアウトライン + 淡いハロー。forced-colors ではアウトラインのみ残る */
+:where(:focus-visible) {
+  outline: 2px solid var(--color-primary-focusRing);
+  outline-offset: 1px;
+  box-shadow: 0 0 0 5px
+    color-mix(in oklab, var(--color-primary-focusRing) 25%, transparent);
+}
+
+/* 角のないリンクなどには小さな角丸を付け、リングが角張らないようにする */
+:where(a:not([class*="rounded"]), summary, .table-wrapper):focus-visible {
+  border-radius: 0.25rem;
+}
+
+/* 入力グループは外枠に 1 つだけリングを出し、内側のコントロールには出さない */
+[data-slot="input-group"]:has(
+  :is(
+      [data-slot="input-group-control"],
+      [data-slot="command-input"]
+    ):focus-visible
+) {
+  outline: 2px solid var(--color-primary-focusRing);
+  outline-offset: 1px;
+  box-shadow: 0 0 0 5px
+    color-mix(in oklab, var(--color-primary-focusRing) 25%, transparent);
+}
+
+[data-slot="input-group-control"]:focus-visible,
+[data-slot="command-input"]:focus-visible {
+  outline: none;
+  box-shadow: none;
+}
+
+/* メニュー・コマンド項目は背景ハイライトで状態を示すためリングは出さない */
+:is(
+  [role="menuitem"],
+  [role="menuitemcheckbox"],
+  [role="menuitemradio"],
+  [role="option"],
+  [cmdk-item]
+):focus-visible {
+  outline: none;
+  box-shadow: none;
+}
+
+@media (forced-colors: active) {
+  :focus-visible {
+    outline: 2px solid Highlight !important;
+    outline-offset: 2px;
+  }
+}
+
+@media (prefers-contrast: more) {
+  :root {
+    --color-border-subtle: var(--color-base-9);
+    --color-fg-muted: var(--color-base-12);
+  }
+}
+
+/* 紫の低コントラスト色ではなく、本文より一段薄い中立色にする。Firefox 既定の opacity も打ち消す */
+:where(input, textarea)::placeholder {
+  color: var(--color-fg-muted);
+  opacity: 1;
+}
+
+/* 通常は画面外に隠し、フォーカスされたときだけ上から出す。fixed なのでレイアウトを動かさない */
+.skip-link {
+  --at-apply: "inline-flex items-center gap-2 px-4 py-2 rounded-full bg-bg-subtle text-fg text-sm font-medium b-1 b-border shadow-lg no-underline";
+
+  position: fixed;
+  inset-block-start: 1rem;
+  inset-inline-start: 50%;
+  z-index: 50;
+  translate: -50% calc(-100% - 1.5rem);
+  transition: translate 0.2s ease;
+
+  &:focus {
+    translate: -50% 0;
+  }
 }
 
 *::selection {
@@ -161,8 +279,33 @@
     left: calc(50% - 1px);
     border-left: 2px dashed theme("colors.fg.disabled");
     pointer-events: none;
-    transition: all 0.3s;
     translate: 0 -50%;
+  }
+}
+
+/* Search Highlighter */
+
+::highlight(search-term) {
+  background-color: var(--color-primary-bg-active);
+  color: inherit;
+}
+
+/* Scroll progress ring */
+
+#article {
+  view-timeline: --article-progress block;
+}
+
+.scroll-progress-ring {
+  animation: fill-scroll-progress-ring linear both;
+  animation-timeline: --article-progress;
+  /* 記事の上端が画面上端に達してから、下端が画面下端に達するまで */
+  animation-range: contain 0% contain 100%;
+}
+
+@keyframes fill-scroll-progress-ring {
+  to {
+    stroke-dashoffset: 0;
   }
 }
 
