@@ -7,6 +7,11 @@ import { loadDefaultJapaneseParser } from "budoux";
 import type * as hast from "hast";
 import { h } from "hastscript";
 import type * as mdast from "mdast";
+import type {
+  ContainerDirective,
+  LeafDirective,
+  TextDirective,
+} from "mdast-util-directive";
 import { toString as mdastToString } from "mdast-util-to-string";
 import type { Plugin } from "unified";
 import { EXIT, SKIP, visit } from "unist-util-visit";
@@ -87,7 +92,7 @@ const sliceSource = (source: string, node: mdast.Nodes) => {
 // ディレクティブ記法のうち label の中身だけをそのまま描画し、前後は原文のテキストに戻す
 const revertInlineDirective = (
   source: string,
-  node: mdast.TextDirective | mdast.LeafDirective,
+  node: TextDirective | LeafDirective,
 ): mdast.PhrasingContent[] => {
   const nodeStart = node.position?.start.offset;
   const nodeEnd = node.position?.end.offset;
@@ -117,7 +122,7 @@ const revertInlineDirective = (
 
 const revertContainerDirective = (
   source: string,
-  node: mdast.ContainerDirective,
+  node: ContainerDirective,
 ): mdast.RootContent[] => {
   const raw = sliceSource(source, node);
   const children = node.children.filter(
