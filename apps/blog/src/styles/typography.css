@@ -221,7 +221,7 @@
   }
 
   kbd {
-    --at-apply: inline-flex items-center gap-1 px-1.5 py-0.5 rounded-1
+    --at-apply: inline-flex items-center gap-1 px-1 0.5 py-0 0.5 rounded-1
       bg-bg-muted text-fg text-sm font-medium border b-border-subtle select-all;
   }
 
@@ -299,7 +299,6 @@
     --pele-fg: var(--color-base-12);
     --pele-muted: var(--color-base-11);
     --pele-line: var(--color-base-8);
-    --at-apply: mr-0.5 scroll-mt-24;
     --pele-surface-alt: var(--color-base-4);
     --pele-border: var(--color-base-7);
     --pele-accent: var(--color-primary-9);
@@ -358,7 +357,7 @@
   }
 
   .og-card-title {
-    --at-apply: m-0 mt-0.5;
+    --at-apply: m-0 mt-0 0.5;
   }
 
   .og-card-description {
@@ -533,7 +532,7 @@
   .callout-title-icon svg,
   .callout-fold-icon svg {
     --at-apply: w-4 h-4;
-    --at-apply: inline text-lg mx-0.5 overflow-x-auto;
+  }
 
   /* rehype-budoux (DIY) */
 

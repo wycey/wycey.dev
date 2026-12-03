@@ -139,7 +139,10 @@ export default defineConfig({
       },
     }),
     presetAnimations(),
-    presetAttributify(),
+    presetAttributify({
+      // `icon` is a component prop (e.g. IconChip), not an attributify utility
+      ignoreAttributes: ["icon"],
+    }),
     presetIcons({
       warn: true,
       collections: {

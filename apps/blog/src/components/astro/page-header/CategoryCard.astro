@@ -4,8 +4,6 @@ import IconChip from "../common/IconChip.astro";
 import TagItem from "../common/TagItem.astro";
 import PageHeaderCard from "./PageHeaderCard.astro";
 
-const STATIC_HASH_ICON = "i-lucide:hash"; // Workaround for "failed to load icon"
-
 interface Props {
   category: CollectionEntry<"categories">;
   articleCount: number;
@@ -22,7 +20,7 @@ const { category, articleCount, topTags } = Astro.props;
 
   {topTags.length > 0 && (
     <div flex items="center" mt="4">
-      <IconChip class="text-fg-muted" icon={STATIC_HASH_ICON} applyGap={false}>
+      <IconChip class="text-fg-muted" icon="i-lucide:hash" applyGap={false}>
         <div flex flex-wrap items="center" gap="4" ml="2">
           {topTags.filter((_, i) => i < 5).map(({ name, count }, i, filteredTags) => (
             <>
