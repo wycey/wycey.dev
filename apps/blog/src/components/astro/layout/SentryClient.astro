@@ -1,0 +1,61 @@
+---
+---
+<script>
+  import { SENTRY_DSN } from "astro:env/client";
+
+  const ANONYMOUS_ID_STORAGE_KEY = "sentry-user-id";
+  const TRACES_SAMPLE_RATE = 0.1;
+  const REPLAY_SESSION_SAMPLE_RATE = 0.1;
+  const REPLAY_ON_ERROR_SAMPLE_RATE = 1.0;
+  const IDLE_FALLBACK_DELAY_MS = 2000;
+
+  const getOrCreateAnonymousId = () => {
+    try {
+      let id = localStorage.getItem(ANONYMOUS_ID_STORAGE_KEY);
+
+      if (!id && typeof crypto.randomUUID === "function") {
+        id = crypto.randomUUID();
+
+        localStorage.setItem(ANONYMOUS_ID_STORAGE_KEY, id);
+      }
+
+      return id;
+    } catch {
+      // ストレージが使えない環境では匿名 ID を付けない
+      return null;
+    }
+  };
+
+  // SDK は大きいので、初期表示を妨げないよう idle 時に動的 import して初期化する
+  const initSentry = async () => {
+    const Sentry = await import("@sentry/astro");
+
+    Sentry.init({
+      dsn: SENTRY_DSN,
+      integrations: [
+        Sentry.browserTracingIntegration(),
+        Sentry.replayIntegration(),
+      ],
+      dataCollection: {
+        userInfo: false,
+      },
+      tracesSampleRate: TRACES_SAMPLE_RATE,
+      replaysSessionSampleRate: REPLAY_SESSION_SAMPLE_RATE,
+      replaysOnErrorSampleRate: REPLAY_ON_ERROR_SAMPLE_RATE,
+    });
+
+    const anonymousId = getOrCreateAnonymousId();
+
+    if (anonymousId) {
+      Sentry.setUser({ id: anonymousId });
+    }
+  };
+
+  if (import.meta.env.PROD && SENTRY_DSN) {
+    if ("requestIdleCallback" in window) {
+      requestIdleCallback(initSentry);
+    } else {
+      setTimeout(initSentry, IDLE_FALLBACK_DELAY_MS);
+    }
+  }
+</script>
