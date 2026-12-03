@@ -58,14 +58,18 @@ const getVisiblePages = (current: number, last: number): (number | "ellipsis")[]
 }
 
 const visiblePages = getVisiblePages(currentPage, lastPage);
+
+// href のない <a> はリンクではないので、無効時はレイアウト維持用の span にする
+const PrevTag = prevUrl ? "a" : "span";
+const NextTag = nextUrl ? "a" : "span";
 ---
 {lastPage > 1 && (
   <nav aria-label="ページネーション" flex items="center" justify="center" gap="1" py="8" px="4">
-    <a
+    <PrevTag
       href={prevUrl}
-      aria-label="前のページ"
-      aria-disabled={!prevUrl}
-      flex
+      rel={prevUrl ? "prev" : undefined}
+      aria-label={prevUrl ? "前のページ" : undefined}
+      aria-hidden={prevUrl ? undefined : "true"}
       items="center"
       gap="1"
       px="3"
@@ -73,12 +77,13 @@ const visiblePages = getVisiblePages(currentPage, lastPage);
       rounded="2"
       transition="all 200"
       class:list={[
+        "flex",
         prevUrl ? "text-fg-muted hover:text-fg hover:bg-primary-bg-hover" : "text-fg-disabled pointer-events-none",
       ]}
     >
       <span block text="sm" class="i-lucide:chevron-left" />
       <span text="sm" class="hidden sm:inline">前へ</span>
-    </a>
+    </PrevTag>
 
     <div flex items="center" gap="1" mx="1">
       {visiblePages.map((item) =>
@@ -108,11 +113,11 @@ const visiblePages = getVisiblePages(currentPage, lastPage);
       )}
     </div>
 
-    <a
+    <NextTag
       href={nextUrl}
-      aria-label="次のページ"
-      aria-disabled={!nextUrl}
-      flex
+      rel={nextUrl ? "next" : undefined}
+      aria-label={nextUrl ? "次のページ" : undefined}
+      aria-hidden={nextUrl ? undefined : "true"}
       items="center"
       gap="1"
       px="3"
@@ -120,11 +125,12 @@ const visiblePages = getVisiblePages(currentPage, lastPage);
       rounded="2"
       transition="all 200"
       class:list={[
+        "flex",
         nextUrl ? "text-fg-muted hover:text-fg hover:bg-primary-bg-hover" : "text-fg-disabled pointer-events-none",
       ]}
     >
       <span text="sm" class="hidden sm:inline">次へ</span>
       <span block text="sm" class="i-lucide:chevron-right" />
-    </a>
+    </NextTag>
   </nav>
 )}

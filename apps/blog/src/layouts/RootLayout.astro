@@ -4,9 +4,9 @@ import {link} from "astro-typed-links/link";
 import type { Graph, Thing } from "schema-dts";
 import Footer from "@/components/astro/layout/Footer.astro";
 import Header from "@/components/astro/layout/Header.astro";
+import SentryClient from "@/components/astro/layout/SentryClient.astro";
 import ThemeScript from "@/components/astro/layout/ThemeScript.astro";
 import { ColorSchemeWatcher } from "@/components/solid/client-scripts/ColorSchemeWatcher.client";
-import { SentryUserResolver } from "@/components/solid/client-scripts/SentryUserResolver.client";
 import { SITE_DESCRIPTION, SITE_NAME } from "@/lib/constants";
 import { createWebSiteSchema } from "@/lib/content/json-ld";
 
@@ -65,6 +65,8 @@ const jsonLd = {
   <meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=yes" />
   <meta name="text-scale" content="scale" />
 
+  <ThemeScript />
+
   <link rel="icon" href="/favicon.ico" sizes="32x32" />
   <link rel="icon" href="/icon.svg" type="image/svg+xml" />
   <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
@@ -110,21 +112,24 @@ const jsonLd = {
 
   <link rel="alternate" type="application/rss+xml" title={SITE_NAME} href={new URL(link("/rss.xml"), Astro.site)} />
   <script type="application/ld+json" is:inline set:html={JSON.stringify(jsonLd)} />
-  
-  <ThemeScript />
 
   <slot name="head" />
 </head>
-<body relative flex flex-col min-block="100dvb" focus-within="scroll-smooth" isolate>
+<body relative flex flex-col min-block="100dvb" isolate>
+  <a href="#main" class="skip-link">
+    <span class="i-lucide:arrow-down" aria-hidden="true"></span>
+    本文へスキップ
+  </a>
+
   <Header breadcrumbs={breadcrumbs} headings={headings} />
 
-  <main flex-auto flex flex-col>
+  <main id="main" tabindex="-1" flex-auto flex flex-col>
     <slot />
   </main>
 
   <ColorSchemeWatcher client:load />
 
-  <SentryUserResolver client:idle />
+  <SentryClient />
 
   <Footer />
 </body>

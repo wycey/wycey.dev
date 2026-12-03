@@ -111,9 +111,9 @@ const categories = allCategories.map((c) => ({
 </header>
 
 <style>
-  @screen lt-md {
-    .breadcrumb-wrap [data-slot="breadcrumb-list"] > :first-child,
-    .breadcrumb-wrap [data-slot="breadcrumb-list"] > :nth-child(2) {
+  @media (width < 48rem) {
+    .breadcrumb-wrap :global([data-slot="breadcrumb-list"] > :first-child),
+    .breadcrumb-wrap :global([data-slot="breadcrumb-list"] > :nth-child(2)) {
       display: none;
     }
   }

@@ -4,7 +4,9 @@ import { getEntry, render } from "astro:content";
 import type { GetStaticPaths } from "astro";
 import { link } from "astro-typed-links/link"
 import ArticleNavCard from "@/components/astro/article/ArticleNavCard.astro";
+import FootnotePopovers from "@/components/astro/article/FootnotePopovers.astro";
 import MermaidRenderer from "@/components/astro/article/MermaidRenderer.astro";
+import SearchHighlighter from "@/components/astro/article/SearchHighlighter.astro";
 import BudouX from "@/components/astro/common/BudouX.astro";
 import IconChip from "@/components/astro/common/IconChip.astro";
 import TagItem from "@/components/astro/common/TagItem.astro";
@@ -159,7 +161,6 @@ const { words, minutesText } = await getReadingTime(article.body);
             alt={`${author.data.name} のアバター画像`}
             width={48}
             height={48}
-            priority={true}
             class="w-6 h-6 rounded-full object-contain"
           />
           <p class="whitespace-nowrap" data-pagefind-filter="author">{author.data.name}</p>
@@ -222,8 +223,21 @@ const { words, minutesText } = await getReadingTime(article.body);
       <section id="article-body" class="prose" data-pagefind-body>
         <Content />
         <MermaidRenderer />
+        <SearchHighlighter />
+        <FootnotePopovers />
 
-        <script is:inline src="https://platform.twitter.com/widgets.js" charset="utf-8" defer />
+        <script is:inline>
+          // ツイートの埋め込みがある記事でだけ widgets.js を読み込む
+          if (document.querySelector(".twitter-tweet")) {
+            const script = document.createElement("script");
+
+            script.src = "https://platform.twitter.com/widgets.js";
+            script.charset = "utf-8";
+            script.async = true;
+
+            document.head.append(script);
+          }
+        </script>
       </section>
     </article>
     <nav w="full" mt="4" grid grid-cols="1 md:2" grid-rows="md:[auto_auto]" gap="4 md:y-0">
@@ -266,10 +280,3 @@ const { words, minutesText } = await getReadingTime(article.body);
 
   <FancyboxLoader client:idle />
 </RootLayout>
-
-<style>
-  h1 {
-    font-kerning: normal;
-    font-variant-east-asian: proportional-width;
-  }
-</style>

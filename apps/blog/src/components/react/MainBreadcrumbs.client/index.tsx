@@ -95,6 +95,8 @@ const resolveBlogTriggerIcon = (
           alt=""
           width={16}
           height={16}
+          loading="lazy"
+          decoding="async"
           className="size-4 rounded-full object-contain shrink-0"
         />
       );
@@ -170,6 +172,8 @@ const buildBlogMenuItems = (
           alt={`${author.name} のアバター画像`}
           width={16}
           height={16}
+          loading="lazy"
+          decoding="async"
           className="size-4 rounded-full object-contain shrink-0"
         />
       ),

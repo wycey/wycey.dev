@@ -1,11 +1,7 @@
 ---
 ---
 <script>
-  import type { Mounted } from "pele";
-
   const MERMAID_SELECTOR = "pre.mermaid:not([data-pele-mounted])";
-
-  const mountedDiagrams = new Set<Mounted>();
 
   const renderDiagrams = async () => {
     const targets = document.querySelectorAll<HTMLElement>(MERMAID_SELECTOR);
@@ -29,21 +25,10 @@
         console.warn("Failed to render Mermaid diagram:", diagram.error);
         diagram.destroy();
         target.textContent = source;
-        continue;
       }
-
-      mountedDiagrams.add(diagram);
     }
   };
 
-  const destroyDiagrams = () => {
-    for (const diagram of mountedDiagrams) {
-      diagram.destroy();
-    }
-
-    mountedDiagrams.clear();
-  };
-
-  document.addEventListener("astro:page-load", renderDiagrams);
-  document.addEventListener("astro:before-swap", destroyDiagrams);
+  // クライアントルーターを使わないため、ルーターのイベントを待たずに初回で描画する
+  renderDiagrams();
 </script>

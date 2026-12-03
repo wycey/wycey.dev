@@ -107,7 +107,6 @@ const date = publishedAt ? formatDate(parseDate(publishedAt)) : undefined;
           alt={`${author.data.name} のアバター画像`}
           width={48}
           height={48}
-          priority={true}
           w="5"
           h="5"
           rounded="full"
@@ -138,8 +137,6 @@ const date = publishedAt ? formatDate(parseDate(publishedAt)) : undefined;
 
 <style>
   h3 {
-    font-kerning: normal;
-    font-variant-east-asian: proportional-width;
     text-wrap: balance;
     word-break: auto-phrase;
   }
