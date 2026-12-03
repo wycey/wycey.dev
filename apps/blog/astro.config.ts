@@ -66,7 +66,7 @@ import { createArticleLastmodSerializer } from "@/lib/integrations/sitemap";
 import unoConfig from "./uno.config";
 
 const isAnalyze = process.env.ANALYZE === "true" || process.env.ANALYZE === "1";
-const isProd = import.meta.env.NODE_ENV === "production";
+const isProd = process.env.NODE_ENV === "production";
 
 const remarkEmbedderCache = createCache(
   "./node_modules/.astro/remark-embedder.json",
