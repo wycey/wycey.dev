@@ -23,7 +23,9 @@ See [README.md](./README.md) for the overall project structure.
 
 ## Commands
 
-To run blog-specific scripts, execute `aubr <script>` inside the `apps/blog` directory.
+To run blog-specific scripts, execute `aube run <script>` inside the `apps/blog` directory.
+
+Do not use the `aubr` shorthand: it sets `npm_execpath` to `aubr`, so `run-p` (npm-run-all2) in `postbuild` invokes `aubr run <script>` and fails with `script not found: run`.
 
 ## Blog App Tech Stack (apps/blog)
 
