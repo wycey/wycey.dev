@@ -14,7 +14,7 @@ import { ArticleActionButtons } from "@/components/solid/ArticleActionButtons.cl
 import { FancyboxLoader } from "@/components/solid/client-scripts/FancyboxLoader.client";
 import RootLayout from "@/layouts/RootLayout.astro";
 import { SITE_NAME } from "@/lib/constants";
-import { getArticle, getSortedArticles } from "@/lib/content";
+import { getSortedArticles } from "@/lib/content";
 import { getAvatarUrl } from "@/lib/content/avatar";
 import { dateNow, formatDate, parseDate } from "@/lib/content/date";
 import { createArticleSchema } from "@/lib/content/json-ld";
@@ -31,7 +31,7 @@ export const getStaticPaths = (async () => {
 
   return Promise.all(
     articles
-      .map(async (article) => {
+      .map(async (article, index) => {
         const author = await getEntry(article.data.author);
 
         if (!author) {
@@ -49,13 +49,20 @@ export const getStaticPaths = (async () => {
             category: category.id,
             slug: article.id,
           },
-          props: { article, author, category },
+          // 一覧は新しい順なので、index + 1 が前(古い)、index - 1 が次(新しい)記事
+          props: {
+            article,
+            author,
+            category,
+            prevArticle: articles[index + 1],
+            nextArticle: articles[index - 1],
+          },
         }
       })
   );
 }) satisfies GetStaticPaths;
 
-const { article, author, category } = Astro.props;
+const { article, author, category, prevArticle, nextArticle } = Astro.props;
 const tags = article.data.tags
   .flatMap(tag =>
     category.data.tags?.find(t => t.slug === tag) ?? []
@@ -77,9 +84,6 @@ const publishedAt = article.data.publishedAt ? parseDate(article.data.publishedA
 const updatedAt = remarkPluginFrontmatter.lastModified
   ? parseDate(remarkPluginFrontmatter.lastModified)
   : (publishedAt || dateNow());
-
-const prevArticle = article.data.prevId ? await getArticle(article.data.prevId) : undefined;
-const nextArticle = article.data.nextId ? await getArticle(article.data.nextId) : undefined;
 
 const prevCategory = prevArticle?.data.category.id;
 const nextCategory = nextArticle?.data.category.id;
@@ -223,7 +227,7 @@ const { words, minutesText } = await getReadingTime(article.body);
             <span data-pagefind-meta="readingTime">{minutesText}</span>
           </IconChip>
           <IconChip icon="i-lucide:text">
-            <span data-pagefind-meta={`words:${words}`}>{words}字</span>
+            <span data-pagefind-meta={`wordCount:${words}`}>{words}字</span>
           </IconChip>
         </div>
       </section>
@@ -249,13 +253,13 @@ const { words, minutesText } = await getReadingTime(article.body);
     </article>
     <nav w="full" mt="4" grid grid-cols="1 md:2" grid-rows="md:[auto_auto]" gap="4 md:y-0">
       {
-        article.data.prevId && prevCategory && prevTitle
+        prevArticle && prevCategory && prevTitle
         ? <ArticleNavCard
             href={
               link("/articles/[category]/[slug]", {
                 params: {
                   category: prevCategory,
-                  slug: article.data.prevId,
+                  slug: prevArticle.id,
                 }
               })
             }
@@ -265,13 +269,13 @@ const { words, minutesText } = await getReadingTime(article.body);
         : <div md="row-span-2" />
       }
       {
-        article.data.nextId && nextCategory &&  nextTitle
+        nextArticle && nextCategory && nextTitle
         ? <ArticleNavCard
             href={
               link("/articles/[category]/[slug]", {
                 params: {
                   category: nextCategory,
-                  slug: article.data.nextId,
+                  slug: nextArticle.id,
                 }
               })
             }

@@ -30,9 +30,14 @@ export const getArticle: GetArticle = async (idOrArticle) => {
 
   const { remarkPluginFrontmatter } = await render(article);
 
-  article.data.title = remarkPluginFrontmatter.title;
-
-  return article;
+  // getCollection のエントリは data が共有されるため、書き換えずにコピーを返す
+  return {
+    ...article,
+    data: {
+      ...article.data,
+      title: remarkPluginFrontmatter.title ?? article.data.title,
+    },
+  };
 };
 
 export const getSortedArticles = async ({
@@ -69,16 +74,6 @@ export const getSortedArticles = async ({
     return (dateB?.getTime() ?? 0) - (dateA?.getTime() ?? 0);
   });
 
-  for (let i = 1; i < sortedArticles.length; i++) {
-    sortedArticles[i].data.nextId = sortedArticles[i - 1].id;
-  }
-
-  for (let i = 0; i < sortedArticles.length - 1; i++) {
-    sortedArticles[i].data.prevId = sortedArticles[i + 1].id;
-  }
-
-  // Embed remark plugin frontmatter (reading time, word count)
-  await Promise.all(sortedArticles.map(getArticle));
-
-  return sortedArticles;
+  // remark プラグインの frontmatter(タイトルなど)を反映したコピーを返す
+  return Promise.all(sortedArticles.map(getArticle));
 };

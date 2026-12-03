@@ -69,10 +69,6 @@ export const articlesSchema = z.object({
   publishedAt: z.iso.date().optional(),
   pinned: z.boolean().default(false),
   relatedPosts: z.array(reference("articles")).default([]),
-
-  /* Used internally */
-  prevId: z.string().default(""),
-  nextId: z.string().default(""),
 });
 
 export const pagefindMetaSchema = z.object({
