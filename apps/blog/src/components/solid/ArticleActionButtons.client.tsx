@@ -1,7 +1,7 @@
 /* @jsxImportSource solid-js */
 
 import { createEventListener } from "@solid-primitives/event-listener";
-import { createSignal, onMount } from "solid-js";
+import { createSignal, onCleanup, onMount } from "solid-js";
 import { ScrollProgressRing } from "@/components/solid/ScrollProgressRing.client";
 import {
   ShareButton,
@@ -103,6 +103,13 @@ export const ArticleActionButtons = (props: ArticleActionButtonsProps) => {
     updateScrollability();
     createEventListener(window, "resize", updateScrollability);
 
+    // ウィンドウをリサイズしなくても、画像の遅延読込や details の開閉でページ高さは変わる
+    const resizeObserver = new ResizeObserver(updateScrollability);
+
+    resizeObserver.observe(document.documentElement);
+
+    onCleanup(() => resizeObserver.disconnect());
+
     // - 縦にスクロールできない場合は常にフッターを表示
     // - 最初からスクロール位置が下端付近にある場合はフッターを表示
     if (window.innerHeight >= document.body.offsetHeight || isAtBottom()) {
@@ -128,7 +135,19 @@ export const ArticleActionButtons = (props: ArticleActionButtonsProps) => {
 
     lastScrollY = window.scrollY;
 
-    createEventListener(window, "scroll", () => {
+    // sticky で画面下端に張り付いている間は、監視範囲を 1px 狭めると一部だけ交差した状態になる
+    const stickyObserver = new IntersectionObserver(
+      ([entry]) => {
+        setApplyButtonShadow(!!entry && entry.intersectionRatio < 1);
+      },
+      { rootMargin: "0px 0px -1px 0px", threshold: [1] },
+    );
+
+    stickyObserver.observe(footerRef);
+
+    onCleanup(() => stickyObserver.disconnect());
+
+    const onScroll = () => {
       if (window.scrollY === lastScrollY) {
         return;
       }
@@ -148,24 +167,10 @@ export const ArticleActionButtons = (props: ArticleActionButtonsProps) => {
         }
       }
 
-      if (!footerRef) {
-        throw new Error("footerRef is not assigned");
-      }
-
-      // フッターがstickyで張り付いたら影をつける
-      const footerRect = footerRef.getBoundingClientRect();
-
-      if (
-        footerRect.top <= window.innerHeight &&
-        footerRect.bottom >= window.innerHeight
-      ) {
-        setApplyButtonShadow(true);
-      } else {
-        setApplyButtonShadow(false);
-      }
-
       lastScrollY = window.scrollY;
-    });
+    };
+
+    createEventListener(window, "scroll", onScroll, { passive: true });
   });
 
   return (
@@ -181,9 +186,8 @@ export const ArticleActionButtons = (props: ArticleActionButtonsProps) => {
         z="36"
         print="hidden"
         lg="hidden"
-        classList={{
-          "sticky inset-b-0 origin-c": true,
-        }}
+        inert={!showFooter()}
+        class="sticky inset-b-0 origin-c"
       >
         <InnerActionButtons
           applyShadow={applyButtonShadow()}

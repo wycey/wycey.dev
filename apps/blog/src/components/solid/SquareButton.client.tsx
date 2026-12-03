@@ -13,7 +13,11 @@ export type SquareButtonProps =
   | ({ href: string } & ComponentProps<"a">);
 
 export const SquareButton = (props: SquareButtonProps) => {
-  const [local, rest] = splitProps(props, ["href", "classList"]);
+  // unionのままsplitPropsに渡すとTS2590エラーになるため、単一の型に広げる
+  const [local, rest] = splitProps(
+    props as ComponentProps<"a"> & ComponentProps<"button">,
+    ["href", "classList"],
+  );
   const nodes = children(() => props.children);
 
   return local.href ? (
