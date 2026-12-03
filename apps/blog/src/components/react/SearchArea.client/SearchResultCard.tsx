@@ -1,5 +1,7 @@
 import type { PropsWithChildren } from "react";
 
+export const HIGHLIGHT_QUERY_PARAM = "highlight";
+
 export interface SearchResultCardProps {
   url: string;
   title: string;
@@ -10,6 +12,7 @@ export interface SearchResultCardProps {
   avatar: string | undefined;
   publishedAt: string | undefined;
   wordCount: number;
+  highlightQuery?: string;
 }
 
 const IconChip = ({
@@ -34,9 +37,14 @@ export const SearchResultCard = ({
   avatar,
   publishedAt,
   wordCount,
+  highlightQuery,
 }: SearchResultCardProps) => (
   <a
-    href={url}
+    href={
+      highlightQuery
+        ? `${url}?${HIGHLIGHT_QUERY_PARAM}=${encodeURIComponent(highlightQuery)}`
+        : url
+    }
     data-astro-prefetch="viewport"
     grid
     rounded="2"

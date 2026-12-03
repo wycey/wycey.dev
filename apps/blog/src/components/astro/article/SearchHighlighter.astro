@@ -1,0 +1,47 @@
+---
+---
+<script>
+  // 検索結果から遷移したとき、記事内の検索語を DOM を変更せずにハイライトする
+  const HIGHLIGHT_QUERY_PARAM = "highlight";
+  const HIGHLIGHT_NAME = "search-term";
+
+  const highlightSearchTerms = () => {
+    const query = new URLSearchParams(location.search).get(HIGHLIGHT_QUERY_PARAM);
+    const article = document.querySelector("#article");
+
+    if (!(query && article && "highlights" in CSS)) return;
+
+    const terms = query
+      .toLowerCase()
+      .split(/\s+/)
+      .filter((term) => term.length > 0);
+    const ranges: Range[] = [];
+    const walker = document.createTreeWalker(article, NodeFilter.SHOW_TEXT);
+
+    for (let node = walker.nextNode(); node; node = walker.nextNode()) {
+      const text = node.textContent?.toLowerCase() ?? "";
+
+      for (const term of terms) {
+        for (
+          let index = text.indexOf(term);
+          index !== -1;
+          index = text.indexOf(term, index + term.length)
+        ) {
+          const range = new Range();
+
+          range.setStart(node, index);
+          range.setEnd(node, index + term.length);
+          ranges.push(range);
+        }
+      }
+    }
+
+    if (ranges.length === 0) return;
+
+    CSS.highlights.set(HIGHLIGHT_NAME, new Highlight(...ranges));
+
+    ranges[0].startContainer.parentElement?.scrollIntoView({ block: "center" });
+  };
+
+  highlightSearchTerms();
+</script>

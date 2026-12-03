@@ -20,7 +20,6 @@ import {
   type PagefindSort,
   pagefindSortSchema,
 } from "@/lib/content/schema";
-import { cn } from "@/lib/utils/classnames";
 import type {
   PagefindFilterQuery,
   PagefindSearchFragment,
@@ -30,7 +29,6 @@ import type {
 import { MultiSelect } from "../input/MultiSelect.client";
 import { SearchInput } from "./SearchInput";
 import { SearchResultCard } from "./SearchResultCard";
-import styles from "./styles.module.css";
 
 const RESULTS_PER_PAGE = 10;
 
@@ -245,7 +243,8 @@ const SearchAreaInner = ({
   const hasMore = results.length < rawResults.length;
 
   return (
-    <>
+    // biome-ignore lint/a11y/useSemanticElements: React の型定義に <search> がないため role で代替する
+    <div role="search">
       <SearchInput
         w="full"
         h="12"
@@ -261,7 +260,7 @@ const SearchAreaInner = ({
         rounded="2"
         border="1 border-subtle"
         bg="bg-subtle"
-        className={cn("group/search-filter", styles.details)}
+        className="group/search-filter"
       >
         <summary
           flex
@@ -474,6 +473,7 @@ const SearchAreaInner = ({
             avatar={result.meta.avatar}
             publishedAt={result.meta.publishedAt}
             wordCount={Number(result.meta.wordCount) || result.word_count}
+            highlightQuery={query.trim()}
           />
         ))}
       </div>
@@ -489,7 +489,7 @@ const SearchAreaInner = ({
           {isLoadingMore ? "読み込み中..." : "さらに表示"}
         </Button>
       )}
-    </>
+    </div>
   );
 };
 
