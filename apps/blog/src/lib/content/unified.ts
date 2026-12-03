@@ -7,7 +7,7 @@ import { h } from "hastscript";
 import type * as mdast from "mdast";
 import { toString as mdastToString } from "mdast-util-to-string";
 import type { Plugin } from "unified";
-import { EXIT, visit } from "unist-util-visit";
+import { EXIT, SKIP, visit } from "unist-util-visit";
 
 const budouxParser = loadDefaultJapaneseParser();
 
@@ -86,8 +86,21 @@ export const remarkRevertTextDirective: Plugin<
     });
   };
 
+const FANCYBOX_EXCLUDED_CLASS_NAMES = ["og-card-container"];
+
 export const rehypeFancybox: Plugin<[], hast.Root> = () => (tree) => {
   visit(tree, "element", (node, _, parent) => {
+    // リンクカードなど記事の図ではない画像を拡大対象から外す
+    const { className } = node.properties ?? {};
+    const classNames = Array.isArray(className)
+      ? className.map(String)
+      : String(className ?? "").split(/\s+/);
+    if (
+      classNames.some((name) => FANCYBOX_EXCLUDED_CLASS_NAMES.includes(name))
+    ) {
+      return SKIP;
+    }
+
     if (node.tagName !== "img") return;
     if (
       parent?.type === "element" &&
@@ -100,6 +113,30 @@ export const rehypeFancybox: Plugin<[], hast.Root> = () => (tree) => {
       ...node.properties,
       "data-fancybox": "article-gallery",
     };
+  });
+};
+
+const TABLE_WRAPPER_CLASS_NAME = "table-wrapper";
+
+// 幅の広い表を横スクロールさせる。キーボードでも操作できるよう wrapper をフォーカス可能にする
+export const rehypeTableWrapper: Plugin<[], hast.Root> = () => (tree) => {
+  visit(tree, "element", (node, index, parent) => {
+    if (node.tagName !== "table" || index === undefined || !parent) return;
+
+    if (
+      parent.type === "element" &&
+      (parent.properties?.className as string[] | undefined)?.includes(
+        TABLE_WRAPPER_CLASS_NAME,
+      )
+    ) {
+      return;
+    }
+
+    parent.children.splice(
+      index,
+      1,
+      h("div", { className: [TABLE_WRAPPER_CLASS_NAME], tabIndex: 0 }, node),
+    );
   });
 };
 

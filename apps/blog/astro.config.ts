@@ -3,6 +3,7 @@ import { unified } from "@astrojs/markdown-remark";
 import react from "@astrojs/react";
 import sitemap from "@astrojs/sitemap";
 import solid from "@astrojs/solid-js";
+import { pluginCollapsibleSections } from "@expressive-code/plugin-collapsible-sections";
 import { pluginLineNumbers } from "@expressive-code/plugin-line-numbers";
 import rehypeFigureCaption from "@ljoss/rehype-figure-caption";
 import rehypeTypst from "@myriaddreamin/rehype-typst";
@@ -54,16 +55,14 @@ import {
   rehypeFancybox,
   rehypeMermaidSource,
   rehypeRecordHeadings,
+  rehypeTableWrapper,
   rehypeTypstMathDisplay,
   remarkHeading1ToTitle,
   remarkLastModified,
   remarkRevertTextDirective,
-} from "./src/lib/content/unified";
-import {
-  cacheSaveIntegration,
-  createCache,
-} from "./src/lib/integrations/cache";
-import { createArticleLastmodSerializer } from "./src/lib/integrations/sitemap";
+} from "@/lib/content/unified";
+import { cacheSaveIntegration, createCache } from "@/lib/integrations/cache";
+import { createArticleLastmodSerializer } from "@/lib/integrations/sitemap";
 import unoConfig from "./uno.config";
 
 const isAnalyze = process.env.ANALYZE === "true" || process.env.ANALYZE === "1";
@@ -146,7 +145,7 @@ export default defineConfig({
       injectReset: true,
     }),
     expressiveCode({
-      plugins: [pluginLineNumbers()],
+      plugins: [pluginLineNumbers(), pluginCollapsibleSections()],
       themes: ["catppuccin-mocha", "catppuccin-latte"],
       useDarkModeMediaQuery: true,
       themeCssSelector: (theme) => `[data-theme='${theme.type}']`,
@@ -172,12 +171,6 @@ export default defineConfig({
     css: {
       transformer: "lightningcss",
       lightningcss: {
-        customAtRules: {
-          screen: {
-            prelude: "<custom-ident>",
-            body: "style-block",
-          },
-        },
         targets: browserslistToTargets(browserslist()),
       },
     },
@@ -194,6 +187,9 @@ export default defineConfig({
           brotliSize: true,
         }),
     ],
+    optimizeDeps: {
+      exclude: ["@resvg/resvg-js"],
+    },
   },
   markdown: {
     processor: unified({
@@ -297,6 +293,7 @@ export default defineConfig({
         [
           rehypeAutolinkHeadings,
           {
+            behavior: "append",
             properties: {
               ariaHidden: "true",
               tabIndex: -1,
@@ -407,6 +404,7 @@ export default defineConfig({
           } satisfies RehypeBudouxOptions,
         ],
         rehypeMermaidSource,
+        rehypeTableWrapper,
         rehypeTypst,
         rehypeTypstMathDisplay,
       ],
