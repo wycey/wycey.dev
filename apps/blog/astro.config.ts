@@ -43,6 +43,7 @@ import remarkMath from "remark-math";
 import remarkNormalizeHeadings from "remark-normalize-headings";
 import remarkRubyDirective from "remark-ruby-directive";
 import remarkSectionize from "remark-sectionize";
+import { visualizer } from "rollup-plugin-visualizer";
 import { createGenerator } from "unocss";
 import unoCSS from "unocss/astro";
 import removeConsole from "vite-plugin-remove-console";
@@ -65,6 +66,7 @@ import {
 import { createArticleLastmodSerializer } from "./src/lib/integrations/sitemap";
 import unoConfig from "./uno.config";
 
+const isAnalyze = process.env.ANALYZE === "true" || process.env.ANALYZE === "1";
 const isProd = import.meta.env.NODE_ENV === "production";
 
 const remarkEmbedderCache = createCache(
@@ -183,6 +185,13 @@ export default defineConfig({
       isProd &&
         removeConsole({
           includes: ["log", "debug"],
+        }),
+      isAnalyze &&
+        visualizer({
+          filename: "stats.html",
+          template: "treemap-v2",
+          gzipSize: true,
+          brotliSize: true,
         }),
     ],
   },

@@ -4,5 +4,8 @@
 # wrangler
 worker-configuration.d.ts
 
+# rollup-plugin-visualizer
+stats.html
+
 public/rehype-og-card
 public/pagefind

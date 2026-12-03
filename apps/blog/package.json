@@ -114,6 +114,7 @@
     "remark-normalize-headings": "^4.0.0",
     "remark-ruby-directive": "^0.3.0",
     "remark-sectionize": "^2.1.0",
+    "rollup-plugin-visualizer": "^7.3.0",
     "satori": "^0.63.2",
     "schema-dts": "^2.1.0",
     "sharp": "^0.35.5",

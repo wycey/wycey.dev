@@ -4,6 +4,7 @@
   "tasks": {
     "build": {
       "dependsOn": ["^build"],
+      "env": ["ANALYZE"],
       "inputs": [
         "$TURBO_DEFAULT$",
         ".env.production.local",
@@ -30,6 +31,7 @@
     },
     "deploy": {
       "dependsOn": ["build"],
+      "env": ["ANALYZE"],
       "inputs": ["dist/**", "functions/**"]
     },
     "dev": {
