@@ -114,7 +114,7 @@
     "remark-ruby-directive": "^0.3.0",
     "remark-sectionize": "^2.1.0",
     "rollup-plugin-visualizer": "^7.3.0",
-    "satori": "^0.63.2",
+    "satori": "^0.64.0",
     "schema-dts": "^2.1.0",
     "sharp": "^0.35.5",
     "sudachi-synonyms-dictionary": "^20.0.1",
