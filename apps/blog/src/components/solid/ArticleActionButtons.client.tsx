@@ -73,8 +73,12 @@ const InnerActionButtons = (
   );
 };
 
+const BOTTOM_THRESHOLD_PX = 400;
+const TOP_THRESHOLD_PX = 100;
+
 const isAtBottom = () =>
-  window.innerHeight + window.scrollY >= document.body.offsetHeight - 400;
+  window.innerHeight + window.scrollY >=
+  document.body.offsetHeight - BOTTOM_THRESHOLD_PX;
 
 export const ArticleActionButtons = (props: ArticleActionButtonsProps) => {
   const [enableTransition, setEnableTransition] = createSignal(false);
@@ -116,7 +120,6 @@ export const ArticleActionButtons = (props: ArticleActionButtonsProps) => {
       setShowFooter(true);
 
       setApplyButtonShadow(false);
-    } else {
     }
 
     setTimeout(() => {
@@ -161,7 +164,7 @@ export const ArticleActionButtons = (props: ArticleActionButtonsProps) => {
           setShowFooter(false);
         }
 
-        if (window.scrollY <= 100) {
+        if (window.scrollY <= TOP_THRESHOLD_PX) {
           // 上端付近に到達 - フッターを隠す
           setShowFooter(false);
         }

@@ -9,16 +9,11 @@ export const FancyboxLoader = () => {
   let Fancybox: typeof import("@fancyapps/ui").Fancybox | undefined;
 
   onMount(async () => {
-    const fancyboxSelectors: string[] = [];
     const fancyboxSelector = "[data-fancybox]" as const;
 
     const hasImages = document.querySelector(fancyboxSelector);
 
     if (!hasImages) {
-      return;
-    }
-
-    if (fancyboxSelectors.length > 0) {
       return;
     }
 
@@ -44,7 +39,6 @@ export const FancyboxLoader = () => {
       },
       hideScrollbar: false,
     } as unknown as FancyboxOptions);
-    fancyboxSelectors.push(fancyboxSelector);
   });
 
   return null;

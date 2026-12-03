@@ -303,13 +303,18 @@ export const MainBreadcrumbs = ({
     [headings],
   );
 
-  const getHash = useCallback(
-    () =>
-      typeof window === "undefined"
-        ? ""
-        : decodeURIComponent(window.location.hash.slice(1)),
-    [],
-  );
+  const getHash = useCallback(() => {
+    if (typeof window === "undefined") return "";
+
+    const rawHash = window.location.hash.slice(1);
+
+    try {
+      return decodeURIComponent(rawHash);
+    } catch {
+      // 不正なパーセントエンコードのフラグメントでパンくずが落ちないようにする
+      return rawHash;
+    }
+  }, []);
 
   const [hash, setHash] = useState("");
 

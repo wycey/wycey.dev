@@ -30,7 +30,7 @@ const date = publishedAt ? formatDate(parseDate(publishedAt)) : undefined;
   href={
     link("/articles/[category]/[slug]", {
       params: {
-        category: category.id,
+        category: categoryRef.id,
         slug: article.id,
       }
     })

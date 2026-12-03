@@ -8,9 +8,12 @@ interface Props {
   category: CollectionEntry<"categories">;
   articleCount: number;
   topTags: { name: string; count: number }[];
+  tagCount: number;
 }
 
-const { category, articleCount, topTags } = Astro.props;
+const MAX_VISIBLE_TAGS = 5;
+
+const { category, articleCount, topTags, tagCount } = Astro.props;
 ---
 <PageHeaderCard>
   <h1 text="2xl" font="bold">{category.data.name}</h1>
@@ -22,7 +25,7 @@ const { category, articleCount, topTags } = Astro.props;
     <div flex items="center" mt="4">
       <IconChip class="text-fg-muted" icon="i-lucide:hash" applyGap={false}>
         <div flex flex-wrap items="center" gap="4" ml="2">
-          {topTags.filter((_, i) => i < 5).map(({ name, count }, i, filteredTags) => (
+          {topTags.slice(0, MAX_VISIBLE_TAGS).map(({ name, count }, i) => (
             <>
               <TagItem>
                 {name}
@@ -30,8 +33,8 @@ const { category, articleCount, topTags } = Astro.props;
                   <span text="xs fg-muted" ml="1">({count})</span>
                 )}
               </TagItem>
-              {filteredTags.length > 5 && i === 4 && (
-                <span text="xs fg-muted" ml="1">他{filteredTags.length - 5}件</span>
+              {tagCount > MAX_VISIBLE_TAGS && i === MAX_VISIBLE_TAGS - 1 && (
+                <span text="xs fg-muted" ml="1">他{tagCount - MAX_VISIBLE_TAGS}件</span>
               )}
             </>
           ))}
