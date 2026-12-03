@@ -1,0 +1,109 @@
+---
+---
+<script>
+  // 脚注参照にポップオーバーを付ける。脚注セクション自体は残るので JS なしでも動作する
+  const FOOTNOTE_REF_SELECTOR = "a[data-footnote-ref]";
+  const POPOVER_CLASS_NAME = "footnote-popover";
+  const HOVER_OPEN_DELAY_MS = 200;
+  const HOVER_CLOSE_DELAY_MS = 200;
+
+  const createPopover = (ref: HTMLAnchorElement, index: number) => {
+    const footnoteId = decodeURIComponent(new URL(ref.href).hash.slice(1));
+    const footnote = document.getElementById(footnoteId);
+
+    if (!footnote) return null;
+
+    const body = footnote.cloneNode(true) as HTMLElement;
+
+    // 戻るリンクは不要。複製で ID が重複しないよう id も取り除く
+    body.querySelectorAll("[data-footnote-backref]").forEach((el) => {
+      el.remove();
+    });
+    body.querySelectorAll("[id]").forEach((el) => {
+      el.removeAttribute("id");
+    });
+
+    const anchorName = `--footnote-${index}`;
+    const popover = document.createElement("div");
+
+    popover.id = `footnote-popover-${index}`;
+    popover.className = POPOVER_CLASS_NAME;
+    popover.setAttribute("popover", "auto");
+    popover.setAttribute("role", "note");
+    popover.style.setProperty("position-anchor", anchorName);
+    popover.append(...body.childNodes);
+
+    const jump = document.createElement("a");
+
+    jump.href = `#${footnote.id}`;
+    jump.textContent = "脚注へ移動";
+    jump.className = `${POPOVER_CLASS_NAME}-jump`;
+    popover.append(jump);
+
+    ref.style.setProperty("anchor-name", anchorName);
+    ref.setAttribute("aria-controls", popover.id);
+    ref.setAttribute("aria-expanded", "false");
+
+    return popover;
+  };
+
+  const setup = () => {
+    const container = document.querySelector("#article-body");
+    const refs = container?.querySelectorAll<HTMLAnchorElement>(
+      FOOTNOTE_REF_SELECTOR,
+    );
+
+    if (!(container && refs?.length && HTMLElement.prototype.showPopover)) {
+      return;
+    }
+
+    refs.forEach((ref, index) => {
+      const popover = createPopover(ref, index);
+
+      if (!popover) return;
+
+      container.append(popover);
+
+      let hoverTimer: number | undefined;
+      const cancelTimer = () => window.clearTimeout(hoverTimer);
+      const scheduleClose = () => {
+        cancelTimer();
+        hoverTimer = window.setTimeout(() => {
+          if (popover.matches(":popover-open")) popover.hidePopover();
+        }, HOVER_CLOSE_DELAY_MS);
+      };
+
+      popover.addEventListener("toggle", (event) => {
+        ref.setAttribute(
+          "aria-expanded",
+          String((event as ToggleEvent).newState === "open"),
+        );
+      });
+
+      // 修飾キー付きクリックは通常のリンク動作を残す
+      ref.addEventListener("click", (event) => {
+        if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) {
+          return;
+        }
+
+        event.preventDefault();
+        popover.togglePopover();
+      });
+
+      // ホバーでの表示はマウス操作のときだけ
+      ref.addEventListener("pointerenter", (event) => {
+        if (event.pointerType !== "mouse") return;
+
+        cancelTimer();
+        hoverTimer = window.setTimeout(() => {
+          if (!popover.matches(":popover-open")) popover.showPopover();
+        }, HOVER_OPEN_DELAY_MS);
+      });
+      ref.addEventListener("pointerleave", scheduleClose);
+      popover.addEventListener("pointerenter", cancelTimer);
+      popover.addEventListener("pointerleave", scheduleClose);
+    });
+  };
+
+  setup();
+</script>
