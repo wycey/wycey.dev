@@ -16,6 +16,7 @@ export const GET: APIRoute = async (context) => {
     description: SITE_DESCRIPTION,
     site: context.site ?? new URL(context.url).origin,
     trailingSlash: false,
+    customData: "<language>ja</language>",
     items: await Promise.all(
       articles.map(async (article) => {
         const category = await getEntry(article.data.category);
@@ -41,7 +42,6 @@ export const GET: APIRoute = async (context) => {
           ...(article.data.publishedAt && {
             pubDate: parseDate(article.data.publishedAt),
           }),
-          customData: `<language>ja</language>`,
           enclosure: {
             url: new URL(
               `/assets/og/${article.data.category.id}/${article.id}.png`,
