@@ -126,7 +126,9 @@ const getArticleOgImageProps = async (
 ): Promise<ArticleOgImageProps | undefined> => {
   const text = await readFile(articlePath, "utf-8");
   const article = await getArticleData(text);
-  const { words } = await getReadingTime(text);
+  // frontmatter を除いた本文で数える（記事ページの article.body と揃える）
+  const { content: body } = matter(text);
+  const { words } = await getReadingTime(body);
 
   if (!article.publishedAt) {
     // Skip unpublished articles
@@ -139,20 +141,8 @@ const getArticleOgImageProps = async (
   const getTag = (tagSlug: string) =>
     category.tags?.find((tag) => tag.slug === tagSlug);
 
-  if (author.avatar && !images[article.author.id]) {
-    const response = await fetch(author.avatar);
-
-    if (!response.ok) {
-      throw new Error(
-        `Failed to fetch avatar for author ${author.name} from ${author.avatar}`,
-      );
-    }
-
-    images[article.author.id] = await response.arrayBuffer();
-  }
-
   return {
-    title: getFirstHeading(text) ?? article.title,
+    title: getFirstHeading(body) ?? article.title,
     routePath: `/articles/${article.category.id}/${articleId}`,
     articleId,
     authorName: author.name,
@@ -171,7 +161,7 @@ const renderArticles = async (
 ): Promise<Promise<void>[]> => {
   const promises: Promise<void>[] = [];
 
-  const articlesGlob = glob(resolve(ARTICLES_DIR, "**", "index.md"));
+  const articlesGlob = glob(resolve(ARTICLES_DIR, "**", "index.{md,mdx}"));
   const allAuthorsGlob = glob(resolve(AUTHORS_DIR, "*.yaml"));
 
   // Resolve all author images first to avoid redundant fetches when multiple articles share the same author

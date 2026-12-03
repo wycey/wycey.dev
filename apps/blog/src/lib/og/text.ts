@@ -45,7 +45,7 @@ const splitTextIntoLines = (
     if (currentLine.length + segment.length <= maxCharsPerLine) {
       currentLine += segment;
     } else {
-      lines.push(currentLine);
+      if (currentLine) lines.push(currentLine);
 
       currentLine = segment;
     }

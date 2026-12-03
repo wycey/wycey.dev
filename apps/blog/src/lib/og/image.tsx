@@ -279,16 +279,18 @@ export const createArticleOg = async ({
               gap: "16px",
             }}
           >
-            <img
-              src={await imageRegistry.getBase64(`avatar-${authorId}`)}
-              alt=""
-              width={48}
-              height={48}
-              style={{
-                backgroundColor: colors.light.base7,
-                borderRadius: "100%",
-              }}
-            />
+            {imageRegistry.has(`avatar-${authorId}`) && (
+              <img
+                src={await imageRegistry.getBase64(`avatar-${authorId}`)}
+                alt=""
+                width={48}
+                height={48}
+                style={{
+                  backgroundColor: colors.light.base7,
+                  borderRadius: "100%",
+                }}
+              />
+            )}
             <div
               style={{
                 marginLeft: "8px",
