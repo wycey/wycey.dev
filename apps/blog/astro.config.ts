@@ -132,15 +132,6 @@ export default defineConfig({
       serialize: createArticleLastmodSerializer(ARTICLES_CONTENT_DIR),
     }),
     typedLinks(),
-    // https://annzeyvf.blogspot.com/?page=en-git-withastro-astro-1773552299403
-    // https://github.com/martinsilha/astro-cloudflare-sentry-prerender-bug
-    /*
-    process.env.SENTRY_AUTH_TOKEN
-      ? sentry({
-          telemetry: false,
-        })
-      : undefined,
-   */
     unoCSS({
       injectReset: true,
     }),
