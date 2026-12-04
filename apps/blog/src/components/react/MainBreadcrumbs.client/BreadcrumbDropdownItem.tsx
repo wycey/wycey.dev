@@ -81,15 +81,13 @@ export function BreadcrumbDropdownItem({
         onOpenChange={(open) => {
           // Prefetch all internal links
           if (open) {
-            items.forEach((item) => {
-              if (
-                item.type === "item" &&
-                item.href &&
-                item.href.startsWith("/")
-              ) {
-                //prefetch(item.href); // https://github.com/withastro/astro/issues/15520
+            const prefetchModule = import("astro:prefetch");
+
+            for (const { type, href } of items) {
+              if (type === "item" && href?.startsWith("/")) {
+                prefetchModule.then(({ prefetch }) => prefetch(href));
               }
-            });
+            }
           }
         }}
       >
