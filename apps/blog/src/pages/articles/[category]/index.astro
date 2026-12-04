@@ -4,18 +4,25 @@ import { link } from "astro-typed-links/link";
 import ArticleTimeline from "@/components/astro/article/ArticleTimeline.astro";
 import CategoryCard from "@/components/astro/page-header/CategoryCard.astro";
 import RootLayout from "@/layouts/RootLayout.astro";
-import { getSortedArticles } from "@/lib/content";
+import { getSortedArticles, getVisibleArticles } from "@/lib/content";
+import { createCacheKey, digestOf, getSiteCacheKeyParts } from "@/lib/content/cache-key";
 import { createCategoriesSchema } from "@/lib/content/json-ld";
 
 export async function getStaticPaths() {
   const categories = await getCollection("categories");
+  const siteCacheKeyParts = await getSiteCacheKeyParts();
 
-  return categories.map(category => ({
+  return Promise.all(categories.map(async category => ({
     params: {
       category: category.id,
     },
     props: { category },
-  }))
+    cacheKey: await createCacheKey(
+      siteCacheKeyParts,
+      digestOf(category),
+      (await getVisibleArticles({ filterPredicate: article => article.data.category.id === category.id })).map(digestOf),
+    ),
+  })))
 }
 
 const { category } = Astro.props;

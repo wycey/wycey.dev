@@ -6,7 +6,7 @@ import { link } from "astro-typed-links/link";
 import WyceyLogo from "@/assets/images/wycey-full.svg";
 import { type BreadcrumbEntry, MainBreadcrumbs } from "@/components/react/MainBreadcrumbs.client";
 import { ThemeSwitcher } from "@/components/solid/ThemeSwitcher.client";
-import { getSortedArticles } from "@/lib/content";
+import { getVisibleArticles } from "@/lib/content";
 import { getAvatarUrl } from "@/lib/content/avatar";
 
 interface Props {
@@ -20,7 +20,8 @@ const currentPath = Astro.url.pathname;
 
 const allAuthors = await getCollection("authors");
 const allCategories = await getCollection("categories");
-const allArticles = await getSortedArticles();
+// 件数の表示にしか使わないため、全記事の本文レンダリングを避ける
+const allArticles = await getVisibleArticles();
 
 const authors = await Promise.all(
   allAuthors.map(async (a) => {

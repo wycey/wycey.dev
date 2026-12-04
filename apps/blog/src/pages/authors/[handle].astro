@@ -4,18 +4,25 @@ import type { GetStaticPaths } from "astro";
 import ArticleTimeline from "@/components/astro/article/ArticleTimeline.astro";
 import AuthorCard from "@/components/astro/page-header/AuthorCard.astro";
 import RootLayout from "@/layouts/RootLayout.astro";
-import { getSortedArticles } from "@/lib/content";
+import { getSortedArticles, getVisibleArticles } from "@/lib/content";
+import { createCacheKey, digestOf, getSiteCacheKeyParts } from "@/lib/content/cache-key";
 import { createAuthorArticlesSchema } from "@/lib/content/json-ld";
 
 export const getStaticPaths = (async () => {
   const authors = await getCollection("authors");
+  const siteCacheKeyParts = await getSiteCacheKeyParts();
 
-  return authors.map(author => ({
+  return Promise.all(authors.map(async author => ({
     params: {
       handle: author.id,
     },
     props: { author },
-  }))
+    cacheKey: await createCacheKey(
+      siteCacheKeyParts,
+      digestOf(author),
+      (await getVisibleArticles({ filterPredicate: article => article.data.author.id === author.id })).map(digestOf),
+    ),
+  })))
 }) satisfies GetStaticPaths;
 
 const { author } = Astro.props;

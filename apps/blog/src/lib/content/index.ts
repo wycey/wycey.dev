@@ -40,11 +40,11 @@ export const getArticle: GetArticle = async (idOrArticle) => {
   };
 };
 
-export const getSortedArticles = async ({
-  sortPinned = true,
+// 公開済み(開発中は下書きも含む)の記事を、本文のレンダリングなしで取得する
+export const getVisibleArticles = ({
   filterPredicate = () => true,
-}: GetSortedArticlesOptions = {}) => {
-  const articles = await getCollection("articles", (article) => {
+}: Pick<GetSortedArticlesOptions, "filterPredicate"> = {}) =>
+  getCollection("articles", (article) => {
     if (isDev) return filterPredicate(article);
 
     const publishedAt = article.data.publishedAt
@@ -57,6 +57,12 @@ export const getSortedArticles = async ({
 
     return filterPredicate(article);
   });
+
+export const getSortedArticles = async ({
+  sortPinned = true,
+  filterPredicate,
+}: GetSortedArticlesOptions = {}) => {
+  const articles = await getVisibleArticles({ filterPredicate });
 
   const sortedArticles = articles.toSorted((a, b) => {
     if (sortPinned) {

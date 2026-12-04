@@ -15,6 +15,7 @@ import { FancyboxLoader } from "@/components/solid/client-scripts/FancyboxLoader
 import RootLayout from "@/layouts/RootLayout.astro";
 import { SITE_NAME } from "@/lib/constants";
 import { getSortedArticles } from "@/lib/content";
+import { createCacheKey, digestOf, getSiteCacheKeyParts } from "@/lib/content/cache-key";
 import { getAvatarUrl } from "@/lib/content/avatar";
 import { dateNow, formatDate, parseDate } from "@/lib/content/date";
 import { createArticleSchema } from "@/lib/content/json-ld";
@@ -28,6 +29,7 @@ import "@/styles/typography.css";
 
 export const getStaticPaths = (async () => {
   const articles = await getSortedArticles();
+  const siteCacheKeyParts = await getSiteCacheKeyParts();
 
   return Promise.all(
     articles
@@ -57,6 +59,15 @@ export const getStaticPaths = (async () => {
             prevArticle: articles[index + 1],
             nextArticle: articles[index - 1],
           },
+          // 前後記事のタイトルや著者名など、本文以外から表示に入る情報も含める
+          cacheKey: await createCacheKey(
+            siteCacheKeyParts,
+            digestOf(article),
+            digestOf(author),
+            digestOf(category),
+            digestOf(articles[index + 1]),
+            digestOf(articles[index - 1]),
+          ),
         }
       })
   );

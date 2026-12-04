@@ -1,6 +1,7 @@
 import { type CollectionEntry, getEntry } from "astro:content";
 import type { APIRoute, GetStaticPaths } from "astro";
 import { getSortedArticles } from "@/lib/content";
+import { createCacheKey, digestOf } from "@/lib/content/cache-key";
 
 export const getStaticPaths: GetStaticPaths = async () => {
   const articles = await getSortedArticles();
@@ -21,6 +22,7 @@ export const getStaticPaths: GetStaticPaths = async () => {
           slug: article.id,
         },
         props: { article },
+        cacheKey: await createCacheKey(digestOf(article)),
       };
     }),
   );

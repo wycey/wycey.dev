@@ -6,12 +6,24 @@ import Pagination from "@/components/astro/common/Pagination.astro";
 import RootLayout from "@/layouts/RootLayout.astro";
 import { PAGE_SIZE, SITE_DESCRIPTION, SITE_NAME } from "@/lib/constants";
 import { getSortedArticles } from "@/lib/content";
+import { createCacheKey, digestOf, getSiteCacheKeyParts } from "@/lib/content/cache-key";
 import { createHomePageSchema } from "@/lib/content/json-ld";
 
 export const getStaticPaths = (async ({ paginate }) => {
   const articles = await getSortedArticles();
-  
-  return paginate(articles, { pageSize: PAGE_SIZE });
+  const siteCacheKeyParts = await getSiteCacheKeyParts();
+
+  return Promise.all(
+    paginate(articles, { pageSize: PAGE_SIZE }).map(async (path) => ({
+      ...path,
+      cacheKey: await createCacheKey(
+        siteCacheKeyParts,
+        path.props.page.currentPage,
+        path.props.page.lastPage,
+        path.props.page.data.map(digestOf),
+      ),
+    })),
+  );
 }) satisfies GetStaticPaths;
 
 const { page } = Astro.props;
