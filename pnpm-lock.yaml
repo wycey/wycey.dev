@@ -42,8 +42,8 @@ importers:
         specifier: ^2.11.13
         version: 2.11.13
       typescript:
-        specifier: 7.1.0-dev.20261128.1
-        version: 7.1.0-dev.20261128.1
+        specifier: 7.1.0-dev.20261130.1
+        version: 7.1.0-dev.20261130.1
     devDependencies:
       node:
         specifier: runtime:^26.0.0
@@ -177,7 +177,7 @@ importers:
         version: 0.2.0
       '@astrojs/ts-plugin':
         specifier: 1.11.0
-        version: 1.11.0(typescript@7.1.0-dev.20261128.1)
+        version: 1.11.0(typescript@7.1.0-dev.20261130.1)
       '@iconify-json/lucide':
         specifier: ^1.2.159
         version: 1.2.162
@@ -2997,44 +2997,44 @@ packages:
   '@types/yargs@17.0.24':
     resolution: {integrity: sha512-6i0aC7jV6QzQB8ne1joVZ0eSFIstHsCrobmOtghM11yGlH0j43FKL2UhWdELkyps0zuf7qVTUVCCR+tgSlyLLw==}
 
-  '@typescript/typescript-darwin-arm64@7.1.0-dev.20261128.1':
-    resolution: {integrity: sha512-JQ5D3kZ0RTkReSslP8Y6s8wUuWd74+x3C4YGwo/7m6sP+kamagRBAOE/16mifp70JeLLLmjZR0nG0GYIniNwdA==}
+  '@typescript/typescript-darwin-arm64@7.1.0-dev.20261130.1':
+    resolution: {integrity: sha512-NWXveu9KJblzEPI2U/7xwV+r0nXZHTpsIJK/GNKu+Kp58b6e1f/7VFKeF69oUxGcivcYa4ISqx+ZZpDUyNqIgw==}
     engines: {node: '>=16.20.0'}
     cpu: [arm64]
     os: [darwin]
 
-  '@typescript/typescript-darwin-x64@7.1.0-dev.20261128.1':
-    resolution: {integrity: sha512-vHoqWIn+xzzm3RtPhZ9yTB4CbfwgcLFZZwl5hzFYZTF7A2hlJE2Ftpuz+psv10DsbiUrn29Vn/zSlSyR9SoRhg==}
+  '@typescript/typescript-darwin-x64@7.1.0-dev.20261130.1':
+    resolution: {integrity: sha512-Qav7x0UzsDjxEYQJVI8SkCsqv4A3xfheemCgLv7ak2iFmPJG28B+/4iNkP0MvKT3Rsv3D1CZKt3ntOjhiJe4qg==}
     engines: {node: '>=16.20.0'}
     cpu: [x64]
     os: [darwin]
 
-  '@typescript/typescript-linux-arm64@7.1.0-dev.20261128.1':
-    resolution: {integrity: sha512-1M48oa9El+nVKORwJRFLRoJI59NGrVrqQjK4FLYwuTWXacT6l6OistgQA5kYvdGPz0neB/FZUG0jQOrjGyJO9w==}
+  '@typescript/typescript-linux-arm64@7.1.0-dev.20261130.1':
+    resolution: {integrity: sha512-uhEGHMabB3Al+Dk+zVhXItIl9miYywtT7VJuQ/VAuSQBx89IQ+0J2o9wuG7XwavrWpZL7QYIZdisyfcT4bO9cw==}
     engines: {node: '>=16.20.0'}
     cpu: [arm64]
     os: [linux]
 
-  '@typescript/typescript-linux-arm@7.1.0-dev.20261128.1':
-    resolution: {integrity: sha512-qTwAATq4QrUWrGdH7TVhSsA+PbRUF0eEiuXBTwuNP0vPTbEpkzNcxANwmSyTB1nB3p/x7CX1bGFJsyn1NEHEhg==}
+  '@typescript/typescript-linux-arm@7.1.0-dev.20261130.1':
+    resolution: {integrity: sha512-sUxpxihFHijuOgE1/Dm01HUgRrHUbwyNgxHq894FeX0EywAPhLzrcGIlIZJqInb9/RR9B6adgz1sebkLNZiWyQ==}
     engines: {node: '>=16.20.0'}
     cpu: [arm]
     os: [linux]
 
-  '@typescript/typescript-linux-x64@7.1.0-dev.20261128.1':
-    resolution: {integrity: sha512-kkUy7iOAkvQqzrOncaU9QnTK8/74bp0zoIJdVRQWISi+aGDeHx5fOKr5USelxfIndXwI5+rLft0kYkQH7KzjUA==}
+  '@typescript/typescript-linux-x64@7.1.0-dev.20261130.1':
+    resolution: {integrity: sha512-V5FNWrbWmBJZXE8p8GlKutUyIKFlIoig0jGxapiXrMaBoV8AG3v45B/ZQNnrL5QT7+t3qvEmgCdC9RRydBRIbA==}
     engines: {node: '>=16.20.0'}
     cpu: [x64]
     os: [linux]
 
-  '@typescript/typescript-win32-arm64@7.1.0-dev.20261128.1':
-    resolution: {integrity: sha512-Fl1xZBkPCqcpUaq/yYwjaslEnjSPPocVuCWhLLMKws1VqaXSY31qwXr2Z+R5V3JK/ZnnUTGcwa3aFVMUJvn1bQ==}
+  '@typescript/typescript-win32-arm64@7.1.0-dev.20261130.1':
+    resolution: {integrity: sha512-j6mh3FHKUr6SWkCVkzr/iXbEoLtyBFbyoTKq5tROchalrclW97Uh7S5ETfN8Qk5oqA8CvW7oSOdJjPCrDdmlnw==}
     engines: {node: '>=16.20.0'}
     cpu: [arm64]
     os: [win32]
 
-  '@typescript/typescript-win32-x64@7.1.0-dev.20261128.1':
-    resolution: {integrity: sha512-4jzeYAqFBQFbPBgDzyjQf6IwD5W1bP3l6zSGlEOC13nL2GyQcyXqoGrDWho/2Mnt++wyZRhNWA2JC0dw1OZCrw==}
+  '@typescript/typescript-win32-x64@7.1.0-dev.20261130.1':
+    resolution: {integrity: sha512-Idf/4nAeCeolp8we0q2x8VRQHkHK28BwywAUdoHEgzVhaslGaSjKtOSooMRql1TV+P8gYlXves0azb3ElYcGSQ==}
     engines: {node: '>=16.20.0'}
     cpu: [x64]
     os: [win32]
@@ -6714,8 +6714,8 @@ packages:
     resolution: {integrity: sha512-r+7YvGfM5TkTiDQ5EqWi/Z4L4KP3jUI+YCmTtWg1tmTHUw6xladLJqzR2heMaHBIM0TTFLZmn/EkIaEHYs/bIA==}
     engines: {node: '>= 0.4'}
 
-  typescript@7.1.0-dev.20261128.1:
-    resolution: {integrity: sha512-hamXcdlnmmYUanEjaIHeSLhg/O77ZRvGs8PrtkIltxqiN3Wq5S+i2TIPM/IPRxbC5g5D+/7GaiQ4G5trd65MsQ==}
+  typescript@7.1.0-dev.20261130.1:
+    resolution: {integrity: sha512-eNIgRoE6Oie/KAx61RwRvfDeFbLDSz0DyLlfHAdHh+pDilmgePSXmxiMnf8ziORDJgfSHOpWn9NEi12C0Lzy9A==}
     engines: {node: '>=16.20.0'}
     hasBin: true
 
@@ -7505,12 +7505,12 @@ snapshots:
       '@astrojs/astro2tsx': 0.1.5
       vscode-jsonrpc: 9.0.3
 
-  '@astrojs/ts-plugin@1.11.0(typescript@7.1.0-dev.20261128.1)':
+  '@astrojs/ts-plugin@1.11.0(typescript@7.1.0-dev.20261130.1)':
     dependencies:
       '@astrojs/astro2tsx': 0.1.5
       '@astrojs/yaml2ts': 0.2.4
       '@volar/language-core': 2.4.31
-      '@volar/typescript': 2.4.31(typescript@7.1.0-dev.20261128.1)
+      '@volar/typescript': 2.4.31(typescript@7.1.0-dev.20261130.1)
     transitivePeerDependencies:
       - typescript
 
@@ -9623,25 +9623,25 @@ snapshots:
     dependencies:
       '@types/yargs-parser': 21.0.3
 
-  '@typescript/typescript-darwin-arm64@7.1.0-dev.20261128.1':
+  '@typescript/typescript-darwin-arm64@7.1.0-dev.20261130.1':
     optional: true
 
-  '@typescript/typescript-darwin-x64@7.1.0-dev.20261128.1':
+  '@typescript/typescript-darwin-x64@7.1.0-dev.20261130.1':
     optional: true
 
-  '@typescript/typescript-linux-arm64@7.1.0-dev.20261128.1':
+  '@typescript/typescript-linux-arm64@7.1.0-dev.20261130.1':
     optional: true
 
-  '@typescript/typescript-linux-arm@7.1.0-dev.20261128.1':
+  '@typescript/typescript-linux-arm@7.1.0-dev.20261130.1':
     optional: true
 
-  '@typescript/typescript-linux-x64@7.1.0-dev.20261128.1':
+  '@typescript/typescript-linux-x64@7.1.0-dev.20261130.1':
     optional: true
 
-  '@typescript/typescript-win32-arm64@7.1.0-dev.20261128.1':
+  '@typescript/typescript-win32-arm64@7.1.0-dev.20261130.1':
     optional: true
 
-  '@typescript/typescript-win32-x64@7.1.0-dev.20261128.1':
+  '@typescript/typescript-win32-x64@7.1.0-dev.20261130.1':
     optional: true
 
   '@ungap/structured-clone@1.4.0': {}
@@ -9851,25 +9851,25 @@ snapshots:
     dependencies:
       '@volar/source-map': 2.4.31
 
-  '@volar/language-service@2.4.31(typescript@7.1.0-dev.20261128.1)':
+  '@volar/language-service@2.4.31(typescript@7.1.0-dev.20261130.1)':
     dependencies:
       '@volar/language-core': 2.4.31
       vscode-languageserver-protocol: 3.18.6
       vscode-languageserver-textdocument: 1.0.16
       vscode-uri: 3.2.0
     optionalDependencies:
-      typescript: 7.1.0-dev.20261128.1
+      typescript: 7.1.0-dev.20261130.1
 
   '@volar/source-map@2.4.31': {}
 
-  '@volar/typescript@2.4.31(typescript@7.1.0-dev.20261128.1)':
+  '@volar/typescript@2.4.31(typescript@7.1.0-dev.20261130.1)':
     dependencies:
       '@volar/language-core': 2.4.31
-      '@volar/language-service': 2.4.31(typescript@7.1.0-dev.20261128.1)
+      '@volar/language-service': 2.4.31(typescript@7.1.0-dev.20261130.1)
       path-browserify: 1.0.1
       vscode-uri: 3.2.0
     optionalDependencies:
-      typescript: 7.1.0-dev.20261128.1
+      typescript: 7.1.0-dev.20261130.1
 
   abort-controller@3.0.0:
     dependencies:
@@ -14301,15 +14301,15 @@ snapshots:
       typed-array-buffer: 1.0.3
       typed-array-byte-offset: 1.0.5
 
-  typescript@7.1.0-dev.20261128.1:
+  typescript@7.1.0-dev.20261130.1:
     optionalDependencies:
-      '@typescript/typescript-darwin-arm64': 7.1.0-dev.20261128.1
-      '@typescript/typescript-darwin-x64': 7.1.0-dev.20261128.1
-      '@typescript/typescript-linux-arm': 7.1.0-dev.20261128.1
-      '@typescript/typescript-linux-arm64': 7.1.0-dev.20261128.1
-      '@typescript/typescript-linux-x64': 7.1.0-dev.20261128.1
-      '@typescript/typescript-win32-arm64': 7.1.0-dev.20261128.1
-      '@typescript/typescript-win32-x64': 7.1.0-dev.20261128.1
+      '@typescript/typescript-darwin-arm64': 7.1.0-dev.20261130.1
+      '@typescript/typescript-darwin-x64': 7.1.0-dev.20261130.1
+      '@typescript/typescript-linux-arm': 7.1.0-dev.20261130.1
+      '@typescript/typescript-linux-arm64': 7.1.0-dev.20261130.1
+      '@typescript/typescript-linux-x64': 7.1.0-dev.20261130.1
+      '@typescript/typescript-win32-arm64': 7.1.0-dev.20261130.1
+      '@typescript/typescript-win32-x64': 7.1.0-dev.20261130.1
 
   ufo@1.6.4: {}
 
