@@ -199,18 +199,19 @@ const { words, minutesText } = await getReadingTime(article.body);
           tags.length > 0 &&
               <div flex items="stretch" gap="2" class="flex-wrap">
                 {tags.map(tag => (
-                  <span
+                  <a
+                    href={link("/articles/[category]/tags/[tag]", { params: { category: category.id, tag: tag.slug } })}
                     flex
                     items="center"
                     px="3"
-                    text="sm fg-muted"
+                    text="sm fg-muted hover:fg"
                     border="1 border-subtle"
                     rounded="2"
                     class="whitespace-nowrap"
                     data-pagefind-filter="tags"
                   >
                     <span class="i-lucide:hash mr-1" />
-                    {tag.name}</span>
+                    {tag.name}</a>
                 ))}
               </div>
         }

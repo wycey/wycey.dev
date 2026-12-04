@@ -1,0 +1,66 @@
+---
+import { getCollection } from "astro:content";
+import type { GetStaticPaths } from "astro";
+import { link } from "astro-typed-links/link";
+import ArticleTimeline from "@/components/astro/article/ArticleTimeline.astro";
+import PageHeaderCard from "@/components/astro/page-header/PageHeaderCard.astro";
+import RootLayout from "@/layouts/RootLayout.astro";
+import { getSortedArticles, getVisibleArticles } from "@/lib/content";
+import { createCacheKey, digestOf, getSiteCacheKeyParts } from "@/lib/content/cache-key";
+
+export const getStaticPaths = (async () => {
+  const categories = await getCollection("categories");
+  const siteCacheKeyParts = await getSiteCacheKeyParts();
+
+  const paths = await Promise.all(categories.map(async category => {
+    const categoryArticles = await getVisibleArticles({
+      filterPredicate: article => article.data.category.id === category.id,
+    });
+
+    return Promise.all((category.data.tags ?? [])
+      .filter(tag => categoryArticles.some(article => article.data.tags.includes(tag.slug)))
+      .map(async tag => ({
+        params: { category: category.id, tag: tag.slug },
+        props: { category, tag },
+        cacheKey: await createCacheKey(
+          siteCacheKeyParts,
+          digestOf(category),
+          tag.slug,
+          categoryArticles.filter(article => article.data.tags.includes(tag.slug)).map(digestOf),
+        ),
+      })));
+  }));
+
+  return paths.flat();
+}) satisfies GetStaticPaths;
+
+const { category, tag } = Astro.props;
+const articles = await getSortedArticles({
+  sortPinned: false,
+  filterPredicate: article => article.data.category.id === category.id && article.data.tags.includes(tag.slug),
+});
+---
+<RootLayout
+  title={`${category.data.name}の「${tag.name}」タグの記事一覧`}
+  description={`${category.data.name}カテゴリのうち、「${tag.name}」タグが付いた記事の一覧です。`}
+  breadcrumbs={[
+    {
+      name: category.data.name,
+      href: link("/articles/[category]", { params: { category: category.id } }),
+    },
+    {
+      name: `#${tag.name}`,
+      href: link("/articles/[category]/tags/[tag]", { params: { category: category.id, tag: tag.slug } }),
+    },
+  ]}
+>
+  <section flex-auto class="brand-container">
+    <PageHeaderCard>
+      <h1 text="2xl" font="bold">#{tag.name}</h1>
+      <p text="fg-muted" mt="1">
+        {category.data.name} · <span font="medium">{articles.length}</span> 記事
+      </p>
+    </PageHeaderCard>
+    <ArticleTimeline {articles} />
+  </section>
+</RootLayout>

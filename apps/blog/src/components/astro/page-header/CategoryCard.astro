@@ -1,5 +1,6 @@
 ---
 import type { CollectionEntry } from "astro:content";
+import { link } from "astro-typed-links/link";
 import IconChip from "../common/IconChip.astro";
 import TagItem from "../common/TagItem.astro";
 import PageHeaderCard from "./PageHeaderCard.astro";
@@ -7,7 +8,7 @@ import PageHeaderCard from "./PageHeaderCard.astro";
 interface Props {
   category: CollectionEntry<"categories">;
   articleCount: number;
-  topTags: { name: string; count: number }[];
+  topTags: { slug: string; name: string; count: number }[];
   tagCount: number;
 }
 
@@ -25,9 +26,9 @@ const { category, articleCount, topTags, tagCount } = Astro.props;
     <div flex items="center" mt="4">
       <IconChip class="text-fg-muted" icon="i-lucide:hash" applyGap={false}>
         <div flex flex-wrap items="center" gap="4" ml="2">
-          {topTags.slice(0, MAX_VISIBLE_TAGS).map(({ name, count }, i) => (
+          {topTags.slice(0, MAX_VISIBLE_TAGS).map(({ slug, name, count }, i) => (
             <>
-              <TagItem>
+              <TagItem href={link("/articles/[category]/tags/[tag]", { params: { category: category.id, tag: slug } })}>
                 {name}
                 {count > 1 && (
                   <span text="xs fg-muted" ml="1">({count})</span>
