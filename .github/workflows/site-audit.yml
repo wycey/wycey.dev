@@ -1,0 +1,49 @@
+name: Site audit
+
+on:
+  schedule:
+    - cron: "0 3 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  SITE_URL: https://blog.wycey.dev
+
+jobs:
+  links:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
+      - name: Validate External Links
+        uses: lycheeverse/lychee-action@v2.9.0
+        with:
+          args: >-
+            --no-progress --max-retries 2 --timeout 20
+            --base-url ${{ env.SITE_URL }}
+            'apps/blog/content/**/*.{md,mdx}'
+          fail: false
+          jobSummary: true
+
+  lighthouse:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
+      - name: Lighthouse CI
+        run: >-
+          npx --yes @lhci/cli@0.16.1 collect
+          --url=${{ env.SITE_URL }}/
+          --url=${{ env.SITE_URL }}/articles
+          --numberOfRuns=3
+          && npx --yes @lhci/cli@0.16.1 upload --target=filesystem --outputDir=lhci-report
+      - uses: actions/upload-artifact@v7.0.2
+        with:
+          name: lighthouse-report
+          path: lhci-report

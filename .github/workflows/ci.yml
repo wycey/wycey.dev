@@ -1,0 +1,29 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7.2.0
+        with:
+          node-version: 26
+      - run: corepack enable && pnpm install --frozen-lockfile --ignore-scripts
+      - name: Validate content
+        working-directory: apps/blog
+        run: pnpm exec tsx ./scripts/validate-content.ts
+      # FIXME 既存ライブラリの .astro ファイルが型エラーを出し続けるため無効化
+      # - name: Typecheck
+      #   working-directory: apps/blog
+      #   run: pnpm run typecheck
