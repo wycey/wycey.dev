@@ -29,7 +29,7 @@
   blockquote {
     text-wrap: pretty;
 
-    /* 文節単位で改行する。本文は BudouX の対象外なので競合しない */
+    /* BudouX 対象外の本文用に CSS で文節改行 */
     @supports (word-break: auto-phrase) {
       word-break: auto-phrase;
     }

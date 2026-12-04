@@ -57,7 +57,6 @@ export const SearchInput = ({
       ...(sort && { sort: { [sort[0]]: sort[1] } }),
     });
 
-    // 検索中にクエリが変わった（空に戻された）場合は古い結果を反映しない
     if (search === null || latestQueryRef.current !== query) return;
 
     setCount(search.results.length);

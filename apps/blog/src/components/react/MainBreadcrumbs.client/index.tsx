@@ -333,7 +333,6 @@ export const MainBreadcrumbs = ({
     try {
       return decodeURIComponent(rawHash);
     } catch {
-      // 不正なパーセントエンコードのフラグメントでパンくずが落ちないようにする
       return rawHash;
     }
   }, []);

@@ -30,7 +30,7 @@ export const getArticle: GetArticle = async (idOrArticle) => {
 
   const { remarkPluginFrontmatter } = await render(article);
 
-  // getCollection のエントリは data が共有されるため、書き換えずにコピーを返す
+  // data が共有されているのでコピーして返す
   return {
     ...article,
     data: {
@@ -40,7 +40,7 @@ export const getArticle: GetArticle = async (idOrArticle) => {
   };
 };
 
-// 公開済み(開発中は下書きも含む)の記事を、本文のレンダリングなしで取得する
+// 公開済み（dev は下書き込み）の記事。本文は描画しない
 export const getVisibleArticles = ({
   filterPredicate = () => true,
 }: Pick<GetSortedArticlesOptions, "filterPredicate"> = {}) =>
@@ -80,6 +80,6 @@ export const getSortedArticles = async ({
     return (dateB?.getTime() ?? 0) - (dateA?.getTime() ?? 0);
   });
 
-  // remark プラグインの frontmatter(タイトルなど)を反映したコピーを返す
+  // remark 由来の frontmatter を反映するため、全件で getArticle を通す
   return Promise.all(sortedArticles.map(getArticle));
 };

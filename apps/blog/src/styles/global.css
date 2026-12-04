@@ -166,7 +166,7 @@
 
 /* Custom Global Styles */
 
-/* ページ遷移のクロスフェード。未対応ブラウザでは何も起きない */
+/* ページ遷移のクロスフェード */
 @media (prefers-reduced-motion: no-preference) {
   @view-transition {
     navigation: auto;
@@ -183,7 +183,7 @@ body > header {
   --at-apply: border-border-subtle border-solid;
 }
 
-/* フォーカスリング: 細いアウトライン + 淡いハロー。forced-colors ではアウトラインのみ残る */
+/* フォーカスリング。forced-colors ではアウトラインのみ */
 :where(:focus-visible) {
   outline: 2px solid var(--color-primary-focusRing);
   outline-offset: 1px;
@@ -196,7 +196,7 @@ body > header {
   border-radius: 0.25rem;
 }
 
-/* 入力グループは外枠に 1 つだけリングを出し、内側のコントロールには出さない */
+/* 入力グループは外枠にだけリングを出す */
 [data-slot="input-group"]:has(
   :is(
       [data-slot="input-group-control"],
@@ -215,7 +215,7 @@ body > header {
   box-shadow: none;
 }
 
-/* メニュー・コマンド項目は背景ハイライトで状態を示すためリングは出さない */
+/* メニュー項目は背景で状態を示すのでリング不要 */
 :is(
   [role="menuitem"],
   [role="menuitemcheckbox"],
@@ -241,13 +241,13 @@ body > header {
   }
 }
 
-/* 紫の低コントラスト色ではなく、本文より一段薄い中立色にする。Firefox 既定の opacity も打ち消す */
+/* Firefox 既定の opacity を打ち消す */
 :where(input, textarea)::placeholder {
   color: var(--color-fg-muted);
   opacity: 1;
 }
 
-/* 通常は画面外に隠し、フォーカスされたときだけ上から出す。fixed なのでレイアウトを動かさない */
+/* 画面外に隠し、フォーカス時だけ表示（fixed でレイアウト不動） */
 .skip-link {
   --at-apply: "inline-flex items-center gap-2 px-4 py-2 rounded-full bg-bg-subtle text-fg text-sm font-medium b-1 b-border shadow-lg no-underline";
 

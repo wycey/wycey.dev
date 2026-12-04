@@ -32,7 +32,7 @@ import { SearchResultCard } from "./SearchResultCard";
 
 const RESULTS_PER_PAGE = 10;
 
-// withDefault に毎回新しい配列を渡すと参照が変わり、検索が再実行され続けるため定数にする
+// 毎回新しい配列だと検索が再実行され続けるため定数化
 const DEFAULT_SORT: [PagefindSort, PagefindSortOrder] = ["updatedAt", "desc"];
 const EMPTY_SELECTION: never[] = [];
 
@@ -403,7 +403,7 @@ const SearchAreaInner = ({
                     setCategories(items.map((i) => i.value));
 
                     const newCatIds = items.map((i) => i.value);
-                    // カテゴリ未選択時は availableTagItems と同様に全カテゴリのタグを有効とみなす
+                    // 未選択時は全カテゴリ扱い（availableTagItems と同じ）
                     const scopeCatIds =
                       newCatIds.length > 0
                         ? newCatIds

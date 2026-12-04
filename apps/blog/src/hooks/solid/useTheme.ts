@@ -4,7 +4,6 @@ import { $theme } from "@/lib/atoms/theme";
 
 const REDUCED_MOTION_QUERY = "(prefers-reduced-motion: reduce)";
 
-// 未対応環境・モーション低減設定では View Transition を使わず即時に切り替える
 const updateWithTransition = (update: () => void) => {
   if (
     !document.startViewTransition ||

@@ -23,7 +23,7 @@ const yearFormatter = new Intl.DateTimeFormat(LOCALE, {
 
 export const dateNow = () => new Date();
 
-// 日付のみ（YYYY-MM-DD）はビルド環境の TZ に依らず JST の 0 時として扱う
+// 日付のみは JST 0 時扱い（ビルド環境の TZ に依存しない）
 export const parseDate = (date: string) => {
   return new Date(
     DATE_ONLY_PATTERN.test(date) ? `${date}T00:00:00${JST_OFFSET}` : date,

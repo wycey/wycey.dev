@@ -20,7 +20,7 @@ const currentPath = Astro.url.pathname;
 
 const allAuthors = await getCollection("authors");
 const allCategories = await getCollection("categories");
-// 件数の表示にしか使わないため、全記事の本文レンダリングを避ける
+// 件数にしか使わないので本文は描画しない
 const allArticles = await getVisibleArticles();
 
 const authors = await Promise.all(

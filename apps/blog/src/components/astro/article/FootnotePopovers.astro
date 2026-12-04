@@ -1,7 +1,7 @@
 ---
 ---
 <script>
-  // 脚注参照にポップオーバーを付ける。脚注セクション自体は残るので JS なしでも動作する
+  // 脚注セクションは残るので JS なしでも読める
   const FOOTNOTE_REF_SELECTOR = "a[data-footnote-ref]";
   const POPOVER_CLASS_NAME = "footnote-popover";
   const HOVER_OPEN_DELAY_MS = 200;
@@ -80,7 +80,6 @@
         );
       });
 
-      // 修飾キー付きクリックは通常のリンク動作を残す
       ref.addEventListener("click", (event) => {
         if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) {
           return;
@@ -90,7 +89,6 @@
         popover.togglePopover();
       });
 
-      // ホバーでの表示はマウス操作のときだけ
       ref.addEventListener("pointerenter", (event) => {
         if (event.pointerType !== "mouse") return;
 

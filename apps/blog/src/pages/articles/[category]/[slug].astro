@@ -60,7 +60,7 @@ export const getStaticPaths = (async () => {
             prevArticle: articles[index + 1],
             nextArticle: articles[index - 1],
           },
-          // 前後記事のタイトルや著者名など、本文以外から表示に入る情報も含める
+          // 前後記事のタイトル・著者名など本文外の表示要素も含める
           cacheKey: await createCacheKey(
             siteCacheKeyParts,
             digestOf(article),
@@ -266,7 +266,6 @@ const { words, minutesText } = await getReadingTime(article.body);
         <FootnotePopovers />
 
         <script is:inline>
-          // ツイートの埋め込みがある記事でだけ widgets.js を読み込む
           if (document.querySelector(".twitter-tweet")) {
             const script = document.createElement("script");
 

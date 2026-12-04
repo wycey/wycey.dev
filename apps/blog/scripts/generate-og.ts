@@ -126,7 +126,7 @@ const getArticleOgImageProps = async (
 ): Promise<ArticleOgImageProps | undefined> => {
   const text = await readFile(articlePath, "utf-8");
   const article = await getArticleData(text);
-  // frontmatter を除いた本文で数える（記事ページの article.body と揃える）
+  // 記事ページの article.body に合わせ、frontmatter を除いて数える
   const { content: body } = matter(text);
   const { words } = await getReadingTime(body);
 

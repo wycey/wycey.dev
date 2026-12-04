@@ -103,15 +103,13 @@ export const ArticleActionButtons = (props: ArticleActionButtonsProps) => {
     updateScrollability();
     createEventListener(window, "resize", updateScrollability);
 
-    // ウィンドウをリサイズしなくても、画像の遅延読込や details の開閉でページ高さは変わる
+    // リサイズ以外（遅延読込・details の開閉）でも高さは変わる
     const resizeObserver = new ResizeObserver(updateScrollability);
 
     resizeObserver.observe(document.documentElement);
 
     onCleanup(() => resizeObserver.disconnect());
 
-    // - 縦にスクロールできない場合は常にフッターを表示
-    // - 最初からスクロール位置が下端付近にある場合はフッターを表示
     if (window.innerHeight >= document.body.offsetHeight || isAtBottom()) {
       setShowFooter(true);
 
@@ -119,7 +117,7 @@ export const ArticleActionButtons = (props: ArticleActionButtonsProps) => {
     }
 
     setTimeout(() => {
-      // 初期アニメーションを防止するため、ページ読み込み後にtransitionクラスを追加
+      // 初回アニメーション防止のため遅延して有効化
       setEnableTransition(true);
     });
 
@@ -134,7 +132,7 @@ export const ArticleActionButtons = (props: ArticleActionButtonsProps) => {
 
     lastScrollY = window.scrollY;
 
-    // sticky で画面下端に張り付いている間は、監視範囲を 1px 狭めると一部だけ交差した状態になる
+    // sticky で下端に張り付く間は、1px 狭めると部分交差になる
     const stickyObserver = new IntersectionObserver(
       ([entry]) => {
         setApplyButtonShadow(!!entry && entry.intersectionRatio < 1);
@@ -153,15 +151,12 @@ export const ArticleActionButtons = (props: ArticleActionButtonsProps) => {
 
       if (!suppressScrollFooter) {
         if (window.scrollY <= lastScrollY || isAtBottom()) {
-          // スクロールアップ・下端付近に到達 - フッターを表示
           setShowFooter(true);
         } else {
-          // スクロールダウン - フッターを隠す
           setShowFooter(false);
         }
 
         if (window.scrollY <= TOP_THRESHOLD_PX) {
-          // 上端付近に到達 - フッターを隠す
           setShowFooter(false);
         }
       }

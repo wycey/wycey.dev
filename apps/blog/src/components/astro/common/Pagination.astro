@@ -59,7 +59,7 @@ const getVisiblePages = (current: number, last: number): (number | "ellipsis")[]
 
 const visiblePages = getVisiblePages(currentPage, lastPage);
 
-// href のない <a> はリンクではないので、無効時はレイアウト維持用の span にする
+// 無効時は href なしの <a> を避け、span でレイアウトを保つ
 const PrevTag = prevUrl ? "a" : "span";
 const NextTag = nextUrl ? "a" : "span";
 ---

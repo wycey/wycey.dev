@@ -69,15 +69,14 @@ const isProd = process.env.NODE_ENV === "production";
 
 const PRODUCTION_BRANCH = "main";
 
-// Workers Builds のプレビュービルド(本番ブランチ以外)でだけ CSP を有効にして、違反を事前に確認する
+// プレビュービルドでだけ CSP を有効にし、違反を事前確認する
 const isPreviewBuild =
   process.env.WORKERS_CI === "1" &&
   process.env.WORKERS_CI_BRANCH !== PRODUCTION_BRANCH;
 
-// 設定が異なるビルド同士で増分ビルドのキャッシュを壊し合わないよう、プレビューでは別ディレクトリを使う
+// 増分ビルドのキャッシュを本番と分離する
 const PREVIEW_CACHE_DIR = "./node_modules/.astro-preview/";
 
-// 本番ビルドでは console.log / console.debug の呼び出しを除去する
 const REMOVED_CONSOLE_METHODS = ["console.log", "console.debug"];
 
 const remarkEmbedderCache = createCache(

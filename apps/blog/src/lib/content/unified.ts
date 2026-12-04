@@ -55,7 +55,7 @@ export const remarkLastModified: Plugin<[], mdast.Root> =
     const filepath = file.history[0];
 
     try {
-      // コンテンツはサブモジュールなので、親リポジトリではなくファイルのあるディレクトリで git を実行する
+      // コンテンツはサブモジュールなので、ファイルのあるディレクトリで git を実行する
       const { stdout } = await execFileAsync(
         "git",
         ["log", "-1", "--format=%cI", "--", basename(filepath)],
@@ -89,7 +89,7 @@ const sliceSource = (source: string, node: mdast.Nodes) => {
     : source.slice(start, end);
 };
 
-// ディレクティブ記法のうち label の中身だけをそのまま描画し、前後は原文のテキストに戻す
+// label だけ描画し、前後は原文に戻す
 const revertInlineDirective = (
   source: string,
   node: TextDirective | LeafDirective,
@@ -193,7 +193,7 @@ export const remarkRevertTextDirective: Plugin<
 
       parent.children.splice(index, 1, ...(replacement as any[]));
 
-      // 差し替えた子ノードに含まれる入れ子のディレクティブも処理する
+      // 同じ index を再訪して入れ子も処理する
       return index;
     });
   };
@@ -202,7 +202,7 @@ const FANCYBOX_EXCLUDED_CLASS_NAMES = ["og-card-container"];
 
 export const rehypeFancybox: Plugin<[], hast.Root> = () => (tree) => {
   visit(tree, "element", (node, _, parent) => {
-    // リンクカードなど記事の図ではない画像を拡大対象から外す
+    // リンクカード等の画像は拡大しない
     const { className } = node.properties ?? {};
     const classNames = Array.isArray(className)
       ? className.map(String)
@@ -230,7 +230,7 @@ export const rehypeFancybox: Plugin<[], hast.Root> = () => (tree) => {
 
 const TABLE_WRAPPER_CLASS_NAME = "table-wrapper";
 
-// 幅の広い表を横スクロールさせる。キーボードでも操作できるよう wrapper をフォーカス可能にする
+// 広い表を横スクロールさせ、キーボード操作用に wrapper をフォーカス可能にする
 export const rehypeTableWrapper: Plugin<[], hast.Root> = () => (tree) => {
   visit(tree, "element", (node, index, parent) => {
     if (node.tagName !== "table" || index === undefined || !parent) return;

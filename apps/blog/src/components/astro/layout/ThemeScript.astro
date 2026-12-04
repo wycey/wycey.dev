@@ -24,10 +24,9 @@ const THEME_COLOR_DARK = "#121113";
     try {
       stored = localStorage.getItem("theme");
     } catch {
-      // ストレージが使えない環境ではシステム設定に従う
+      // ストレージ不可ならシステム設定に従う
     }
 
-    // light / dark 以外（不正値を含む）はシステム設定に従う
     if (stored !== "light" && stored !== "dark") return;
 
     document.documentElement.dataset.theme = stored;

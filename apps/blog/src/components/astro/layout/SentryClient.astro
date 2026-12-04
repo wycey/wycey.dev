@@ -21,12 +21,11 @@
 
       return id;
     } catch {
-      // ストレージが使えない環境では匿名 ID を付けない
       return null;
     }
   };
 
-  // SDK は大きいので、初期表示を妨げないよう idle 時に動的 import して初期化する
+  // SDK が大きいので idle 時に動的 import する
   const initSentry = async () => {
     const Sentry = await import("@sentry/astro");
 

@@ -8,7 +8,7 @@ const toHex = (buffer: ArrayBuffer) =>
     byte.toString(16).padStart(2, "0"),
   ).join("");
 
-// 増分ビルド(incrementalBuild)用に、ページの内容を決めるデータから短いキーを作る
+// incrementalBuild 用の短いキー
 export const createCacheKey = async (...parts: unknown[]) =>
   toHex(
     await crypto.subtle.digest(
@@ -20,7 +20,7 @@ export const createCacheKey = async (...parts: unknown[]) =>
 export const digestOf = (entry: DigestedEntry | undefined) =>
   entry && [entry.id, entry.digest];
 
-// ヘッダーなど全ページに共通して表示される情報(著者・カテゴリ・カテゴリごとの記事数)
+// 全ページ共通で表示に入る情報（ヘッダーの著者・カテゴリ・件数）
 export const getSiteCacheKeyParts = async () => {
   const [authors, categories, articles] = await Promise.all([
     getCollection("authors"),
