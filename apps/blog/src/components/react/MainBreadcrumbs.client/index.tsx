@@ -12,7 +12,6 @@ import {
   BreadcrumbItem,
   BreadcrumbLink,
   BreadcrumbList,
-  BreadcrumbSeparator,
 } from "@/components/react/ui/breadcrumb";
 import {
   BreadcrumbDropdownItem,
@@ -45,6 +44,9 @@ export interface MainBreadcrumbsProps {
   breadcrumbs?: BreadcrumbEntry[];
 }
 
+// 記事側 <noscript> 目次の id と一致させる
+const TOC_ANCHOR_ID = "toc";
+
 const AUTHOR_PATH_PATTERN = /^\/authors\/(.+?)(?:\/|$)/;
 
 const resolveBlogTriggerLabel = (
@@ -71,6 +73,21 @@ const resolveBlogTriggerLabel = (
   }
 
   return "Blog";
+};
+
+const resolveBlogTriggerHref = (
+  currentPath: string,
+  authors: Author[],
+): string => {
+  if (currentPath.startsWith(link("/about"))) return link("/about");
+
+  const authorMatch = currentPath.match(AUTHOR_PATH_PATTERN);
+
+  if (authorMatch && authors.some((a) => a.id === authorMatch[1])) {
+    return link("/authors/[handle]", { params: { handle: authorMatch[1] } });
+  }
+
+  return currentPath === link("/articles") ? currentPath : "/";
 };
 
 const resolveBlogTriggerIcon = (
@@ -276,6 +293,11 @@ export const MainBreadcrumbs = ({
     [currentPath, authors],
   );
 
+  const blogTriggerHref = useMemo(
+    () => resolveBlogTriggerHref(currentPath, authors),
+    [currentPath, authors],
+  );
+
   const blogTriggerIcon = useMemo(
     () => resolveBlogTriggerIcon(currentPath, authors),
     [currentPath, authors],
@@ -367,6 +389,7 @@ export const MainBreadcrumbs = ({
         <BreadcrumbItem>
           <BreadcrumbLink>
             {children}
+            <span sr-only>Wycey Blog</span>
             {/*
               <a href="https://wycey.dev" aria-label="Wycey メインページへ">
                 {children}
@@ -375,33 +398,29 @@ export const MainBreadcrumbs = ({
           </BreadcrumbLink>
         </BreadcrumbItem>
 
-        <BreadcrumbSeparator />
         <BreadcrumbDropdownItem
           triggerLabel={blogTriggerLabel}
           triggerIcon={blogTriggerIcon}
+          fallbackHref={blogTriggerHref}
           items={blogMenuItems}
         />
 
         {currentCategory && (
-          <>
-            <BreadcrumbSeparator />
-            <BreadcrumbDropdownItem
-              triggerLabel={currentCategory.name}
-              triggerIcon={categoryTriggerIcon}
-              items={categoryMenuItems}
-            />
-          </>
+          <BreadcrumbDropdownItem
+            triggerLabel={currentCategory.name}
+            triggerIcon={categoryTriggerIcon}
+            fallbackHref={currentCategory.href}
+            items={categoryMenuItems}
+          />
         )}
 
         {headings.length > 0 && (
-          <>
-            <BreadcrumbSeparator />
-            <BreadcrumbDropdownItem
-              triggerLabel={tocTriggerLabel}
-              items={tocMenuItems}
-              triggerIcon={tocTriggerIcon}
-            />
-          </>
+          <BreadcrumbDropdownItem
+            triggerLabel={tocTriggerLabel}
+            fallbackHref={`#${TOC_ANCHOR_ID}`}
+            items={tocMenuItems}
+            triggerIcon={tocTriggerIcon}
+          />
         )}
       </BreadcrumbList>
     </BreadcrumbComponent>

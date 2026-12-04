@@ -32,6 +32,19 @@ const jsonLd = mapUrlToJsonLd(url);
 >
   <article flex-auto class="brand-container prose" data-pagefind-body>
     <h1 data-pagefind-meta="title" data-budoux><BudouX text={title} /></h1>
+    {headings.length > 0 && (
+      <noscript>
+        <nav id="toc" aria-label="目次">
+          <ol>
+            {headings.map((heading) => (
+              <li style={`margin-inline-start: ${heading.depth - 2}rem`}>
+                <a href={`#${heading.slug}`}>{heading.text}</a>
+              </li>
+            ))}
+          </ol>
+        </nav>
+      </noscript>
+    )}
     <slot />
   </article>
 </RootLayout>

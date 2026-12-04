@@ -29,19 +29,15 @@ interface Props {
   >
     {
       footerLinks.map(({ name, href }, i) => (
-        <>
-          {i > 0 && (
-            <li aria-hidden="true" class="shrink-0 px-4 pointer-events-none">·</li>
-          )}
-          <li
-            class:list={[
-              i === 0 && "flex-1 text-right",
-              i === footerLinks.length - 1 && "flex-1",
-            ]}
-          >
-            <a href={href} target="_blank" rel="noreferrer">{name}</a>
-          </li>
-        </>
+        <li
+          class:list={[
+            i === 0 && "flex-1 text-right",
+            i === footerLinks.length - 1 && "flex-1",
+            i > 0 && "before:content-['·'] before:px-4 before:pointer-events-none",
+          ]}
+        >
+          <a href={href} target="_blank" rel="noreferrer">{name}</a>
+        </li>
       ))
     }
   </ul>

@@ -87,12 +87,12 @@ const categories = allCategories.map((c) => ({
     <li print="hidden">
       <ThemeSwitcher client:only="solid-js">
         <section slot="fallback" flex items="center" aria-hidden="true" invisible>
-          <button type="button" text="lg" p="2.5">
+          <span block text="lg" p="2.5">
             <span block class="i-lucide:sun" />
-          </button>
-          <button type="button" text="lg" p="2.5">
+          </span>
+          <span block text="lg" p="2.5">
             <span block class="i-lucide:monitor" />
-          </button>
+          </span>
         </section>
       </ThemeSwitcher>
     </li>
@@ -109,6 +109,21 @@ const categories = allCategories.map((c) => ({
       <WyceyLogo class="h-7 w-full px-2" />
     </MainBreadcrumbs>
   </div>
+  <noscript>
+    <nav aria-label="サイトナビゲーション" w="full" text="sm fg-muted" pl="2">
+      <ul flex flex-wrap gap="x-4 y-1">
+        <li><a href="/" text="hover:fg">Blog</a></li>
+        <li><a href={link("/articles")} text="hover:fg">Archive</a></li>
+        {categories.map(({ id, name }) => (
+          <li><a href={link("/articles/[category]", { params: { category: id } })} text="hover:fg">{name}</a></li>
+        ))}
+        {authors.map(({ id, name }) => (
+          <li><a href={link("/authors/[handle]", { params: { handle: id } })} text="hover:fg">{name}</a></li>
+        ))}
+        <li><a href={link("/about")} text="hover:fg">About</a></li>
+      </ul>
+    </nav>
+  </noscript>
 </header>
 
 <style>

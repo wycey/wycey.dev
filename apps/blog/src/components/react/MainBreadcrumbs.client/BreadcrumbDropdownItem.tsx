@@ -1,6 +1,6 @@
 /** biome-ignore-all lint/suspicious/noArrayIndexKey: Items are static and won't change order */
 
-import type { ReactNode } from "react";
+import { type ReactNode, useEffect, useState } from "react";
 import { BreadcrumbItem } from "@/components/react/ui/breadcrumb";
 import {
   DropdownMenu,
@@ -26,16 +26,56 @@ export interface DropdownMenuItemDef {
 export interface BreadcrumbDropdownItemProps {
   triggerLabel: string;
   triggerIcon?: ReactNode;
+  fallbackHref: string;
+  showSeparator?: boolean;
   items: DropdownMenuItemDef[];
 }
 
 export function BreadcrumbDropdownItem({
   triggerLabel,
   triggerIcon,
+  fallbackHref,
+  showSeparator = true,
   items,
 }: BreadcrumbDropdownItemProps) {
+  const separator = showSeparator && (
+    <span
+      aria-hidden="true"
+      block
+      className="i-lucide:chevron-right mr-3 shrink-0"
+    />
+  );
+
+  const [isMounted, setIsMounted] = useState(false);
+
+  useEffect(() => setIsMounted(true), []);
+
+  if (!isMounted) {
+    return (
+      <BreadcrumbItem>
+        {separator}
+        <a
+          href={fallbackHref}
+          data-slot="dropdown-menu-trigger"
+          flex
+          gap="2"
+          items="center"
+          cursor="pointer"
+          rounded="1"
+          text="hover:fg"
+          transition="colors"
+        >
+          {triggerIcon}
+          {triggerLabel}
+          <span block className="i-lucide:chevron-down size-3.5" />
+        </a>
+      </BreadcrumbItem>
+    );
+  }
+
   return (
     <BreadcrumbItem>
+      {separator}
       <DropdownMenu
         modal={false}
         onOpenChange={(open) => {

@@ -128,28 +128,29 @@ const { words, minutesText } = await getReadingTime(article.body);
     tags: tags.map((t) => t.name),
   }}
 >
+  <link
+    slot="head"
+    rel="alternate"
+    type="text/markdown"
+    href={`/articles/${category.id}/${article.id}.md`}
+    title={`${article.data.title} (Markdown)`}
+  />
   <section flex-auto flex flex-col h="full" class="relative brand-container">
     <article id="article" flex-auto>
       <h1 line-height="relaxed" font="bold" text="4xl" mb="2" data-pagefind-meta="title" data-budoux><BudouX text={article.data.title} /></h1>
-      <span hidden data-pagefind-meta="avatar">{avatar}</span>
+      <span data-pagefind-meta={`avatar:${avatar}`}></span>
       {publishedAt && (
         <time
-          hidden
           datetime={publishedAt.toISOString()}
-          data-pagefind-meta="publishedAt"
-          data-pagefind-sort="publishedAt[datetime]"
-        >
-          {formatDate(publishedAt)}
-        </time>
+          data-pagefind-meta={`publishedAt:${formatDate(publishedAt)}`}
+          data-pagefind-sort={`publishedAt:${publishedAt.toISOString()}`}
+        ></time>
       )}
       <time
-        hidden
         datetime={updatedAt.toISOString()}
-        data-pagefind-meta="updatedAt"
-        data-pagefind-sort="updatedAt[datetime]"
-      >
-        {formatDate(updatedAt)}
-      </time>
+        data-pagefind-meta={`updatedAt:${formatDate(updatedAt)}`}
+        data-pagefind-sort={`updatedAt:${updatedAt.toISOString()}`}
+      ></time>
       <section
         flex
         flex-wrap
@@ -173,7 +174,7 @@ const { words, minutesText } = await getReadingTime(article.body);
         >
           <Picture
             src={avatar}
-            alt={`${author.data.name} のアバター画像`}
+            alt=""
             width={48}
             height={48}
             class="w-6 h-6 rounded-full object-contain"
@@ -243,6 +244,19 @@ const { words, minutesText } = await getReadingTime(article.body);
           </IconChip>
         </div>
       </section>
+      {headings.length > 0 && (
+        <noscript>
+          <nav id="toc" aria-label="目次">
+            <ol>
+              {headings.map((heading) => (
+                <li style={`margin-inline-start: ${(heading.depth - 2) * 1}rem`}>
+                  <a href={`#${heading.slug}`}>{heading.text}</a>
+                </li>
+              ))}
+            </ol>
+          </nav>
+        </noscript>
+      )}
       <section id="article-body" class="prose" data-pagefind-body>
         <Content />
         <MermaidRenderer />

@@ -4,6 +4,7 @@ import {
   type ComponentProps,
   children,
   createSignal,
+  onMount,
   Show,
   splitProps,
 } from "solid-js";
@@ -71,45 +72,69 @@ export const ShareButton = (
   ]);
 
   const [copied, setCopied] = createSignal(false);
+  const [isMounted, setIsMounted] = createSignal(false);
 
+  onMount(() => setIsMounted(true));
+
+  // マウント前は JS 必須のボタンの代わりに同寸法の装飾要素を出す
   return (
-    <SquareButton
-      aria-label="このページを共有"
-      onClick={() => {
-        const shareData: ShareData = {
-          title: local.shareTitle,
-          text: local.shareText,
-          url: local.shareUrl,
-        };
-        if (navigator.share && navigator.canShare(shareData)) {
-          navigator.share(shareData).catch((error) => {
-            console.error("Error sharing:", error);
-          });
-        } else {
-          navigator.clipboard
-            .writeText(local.shareUrl)
-            .then(() => {
-              setCopied(true);
-
-              setTimeout(() => {
-                setCopied(false);
-              }, 2000);
-            })
-            .catch((error) => {
-              console.error("Error copying to clipboard:", error);
-            });
-        }
-      }}
-      class={local.class}
-      classList={local.classList}
-      {...rest}
+    <Show
+      when={isMounted()}
+      fallback={
+        <span
+          aria-hidden="true"
+          inline-flex=""
+          items="center"
+          justify="center"
+          text="primary-fg-solid lg"
+          p="4"
+          rounded="2"
+          bg="primary-bg"
+          class={local.class}
+          classList={local.classList}
+        >
+          <span class="block i-lucide:share lg:i-lucide:copy" />
+        </span>
+      }
     >
-      <Show
-        when={copied()}
-        fallback={<span class="block i-lucide:share lg:i-lucide:copy" />}
+      <SquareButton
+        aria-label="このページを共有"
+        onClick={() => {
+          const shareData: ShareData = {
+            title: local.shareTitle,
+            text: local.shareText,
+            url: local.shareUrl,
+          };
+          if (navigator.share && navigator.canShare(shareData)) {
+            navigator.share(shareData).catch((error) => {
+              console.error("Error sharing:", error);
+            });
+          } else {
+            navigator.clipboard
+              .writeText(local.shareUrl)
+              .then(() => {
+                setCopied(true);
+
+                setTimeout(() => {
+                  setCopied(false);
+                }, 2000);
+              })
+              .catch((error) => {
+                console.error("Error copying to clipboard:", error);
+              });
+          }
+        }}
+        class={local.class}
+        classList={local.classList}
+        {...rest}
       >
-        <span class="block i-lucide:check" />
-      </Show>
-    </SquareButton>
+        <Show
+          when={copied()}
+          fallback={<span class="block i-lucide:share lg:i-lucide:copy" />}
+        >
+          <span class="block i-lucide:check" />
+        </Show>
+      </SquareButton>
+    </Show>
   );
 };
