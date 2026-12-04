@@ -4,9 +4,9 @@ import { link } from "astro-typed-links/link";
 import ArticleTimeline from "@/components/astro/article/ArticleTimeline.astro";
 import CategoryCard from "@/components/astro/page-header/CategoryCard.astro";
 import RootLayout from "@/layouts/RootLayout.astro";
+import { SITE_NAME } from "@/lib/constants";
 import { getSortedArticles, getVisibleArticles } from "@/lib/content";
 import { createCacheKey, digestOf, getSiteCacheKeyParts } from "@/lib/content/cache-key";
-import { SITE_NAME } from "@/lib/constants";
 import { createCategoriesSchema } from "@/lib/content/json-ld";
 
 export async function getStaticPaths() {
