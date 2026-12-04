@@ -1,9 +1,13 @@
 ---
 ---
 <script>
-  // 検索結果から遷移したとき、記事内の検索語を DOM を変更せずにハイライトする
-  const HIGHLIGHT_QUERY_PARAM = "highlight";
-  const HIGHLIGHT_NAME = "search-term";
+  import {
+    HIGHLIGHT_CHANGE_EVENT,
+    HIGHLIGHT_NAME,
+    HIGHLIGHT_QUERY_PARAM,
+  } from "@/lib/constants";
+
+  // 遷移元の検索語を DOM を変えずにハイライトする
 
   const highlightSearchTerms = () => {
     const query = new URLSearchParams(location.search).get(HIGHLIGHT_QUERY_PARAM);
@@ -42,6 +46,7 @@
     if (ranges.length === 0) return;
 
     CSS.highlights.set(HIGHLIGHT_NAME, new Highlight(...ranges));
+    window.dispatchEvent(new Event(HIGHLIGHT_CHANGE_EVENT));
 
     ranges[0].startContainer.parentElement?.scrollIntoView({ block: "center" });
   };

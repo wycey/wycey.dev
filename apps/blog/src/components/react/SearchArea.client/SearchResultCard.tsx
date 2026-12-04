@@ -1,6 +1,5 @@
 import type { PropsWithChildren } from "react";
-
-export const HIGHLIGHT_QUERY_PARAM = "highlight";
+import { HIGHLIGHT_QUERY_PARAM } from "@/lib/constants";
 
 export interface SearchResultCardProps {
   url: string;

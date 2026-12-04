@@ -12,6 +12,7 @@ import IconChip from "@/components/astro/common/IconChip.astro";
 import TagItem from "@/components/astro/common/TagItem.astro";
 import { ArticleActionButtons } from "@/components/solid/ArticleActionButtons.client";
 import { FancyboxLoader } from "@/components/solid/client-scripts/FancyboxLoader.client";
+import { SearchHighlightClearButton } from "@/components/solid/SearchHighlightClearButton.client";
 import RootLayout from "@/layouts/RootLayout.astro";
 import { SITE_NAME } from "@/lib/constants";
 import { getSortedArticles } from "@/lib/content";
@@ -137,6 +138,7 @@ const { words, minutesText } = await getReadingTime(article.body);
   />
   <section flex-auto flex flex-col h="full" class="relative brand-container">
     <article id="article" flex-auto>
+      <SearchHighlightClearButton client:idle />
       <h1 line-height="relaxed" font="bold" text="4xl" mb="2" data-pagefind-meta="title" data-budoux><BudouX text={article.data.title} /></h1>
       <span data-pagefind-meta={`avatar:${avatar}`}></span>
       {publishedAt && (

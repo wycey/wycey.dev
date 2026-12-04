@@ -7,6 +7,7 @@ import {
   ShareButton,
   SquareButton,
 } from "@/components/solid/SquareButton.client";
+import { isAtBottom } from "@/lib/utils/scroll";
 
 export interface ArticleActionButtonsProps {
   classList?: { [key: string]: boolean };
@@ -73,12 +74,7 @@ const InnerActionButtons = (
   );
 };
 
-const BOTTOM_THRESHOLD_PX = 400;
 const TOP_THRESHOLD_PX = 100;
-
-const isAtBottom = () =>
-  window.innerHeight + window.scrollY >=
-  document.body.offsetHeight - BOTTOM_THRESHOLD_PX;
 
 export const ArticleActionButtons = (props: ArticleActionButtonsProps) => {
   const [enableTransition, setEnableTransition] = createSignal(false);
