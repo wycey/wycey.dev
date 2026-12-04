@@ -143,6 +143,14 @@
   cursor: default;
 }
 
+/* アクションボタンは pointer にする。個別の cursor 指定は優先される */
+:where(button, [role="button"], summary):not(
+  :disabled,
+  [aria-disabled="true" i]
+) {
+  cursor: pointer;
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
