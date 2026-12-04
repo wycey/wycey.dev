@@ -13,6 +13,7 @@
     "dev": "wrangler types && astro dev",
     "dev:pagefind": "pagefind --site ./dist/client --output-path ./public/pagefind",
     "start": "wrangler types && astro dev",
+    "prebuild": "tsx ./scripts/validate-content.ts",
     "build": "wrangler types && astro build",
     "deploy": "wrangler deploy",
     "build:pagefind": "pagefind --site ./dist/client",
