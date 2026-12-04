@@ -6,6 +6,7 @@ import CategoryCard from "@/components/astro/page-header/CategoryCard.astro";
 import RootLayout from "@/layouts/RootLayout.astro";
 import { getSortedArticles, getVisibleArticles } from "@/lib/content";
 import { createCacheKey, digestOf, getSiteCacheKeyParts } from "@/lib/content/cache-key";
+import { SITE_NAME } from "@/lib/constants";
 import { createCategoriesSchema } from "@/lib/content/json-ld";
 
 export async function getStaticPaths() {
@@ -57,6 +58,13 @@ const topTags = [...tagCounts.entries()]
   ]}
   jsonLd={createCategoriesSchema(category, articles)}
 >
+  <link
+    slot="head"
+    rel="alternate"
+    type="application/rss+xml"
+    title={`${category.data.name} | ${SITE_NAME}`}
+    href={new URL(link("/articles/[category]/rss.xml", { params: { category: category.id } }), Astro.site)}
+  />
   <section flex-auto class="brand-container" data-pagefind-body>
     <CategoryCard category={category} articleCount={articles.length} topTags={topTags} tagCount={tagCounts.size} />
     <ArticleTimeline {articles} />

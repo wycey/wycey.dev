@@ -1,4 +1,5 @@
 ---
+import { link } from "astro-typed-links/link";
 import { footerLinks } from "@/lib/content/footer/links";
 
 interface Props {
@@ -50,7 +51,7 @@ interface Props {
     flex
     text="fg-muted"
   >
-    <p flex-auto>&copy; 2023- Wycey</p>
+    <p flex-auto>&copy; 2023- Wycey · <a href={link("/rss.xml")}>RSS</a> · <a href={link("/feed.json")}>JSON Feed</a></p>
     <p>Powered by <a href="https://astro.build" target="_blank" rel="noreferrer">Astro</a></p>
   </section>
 </footer>
