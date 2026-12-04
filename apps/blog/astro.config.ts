@@ -47,7 +47,6 @@ import remarkSectionize from "remark-sectionize";
 import { visualizer } from "rollup-plugin-visualizer";
 import { createGenerator } from "unocss";
 import unoCSS from "unocss/astro";
-import removeConsole from "vite-plugin-remove-console";
 import {
   type RehypeBudouxOptions,
   type RemarkRevertTextDirectiveOptions,
@@ -67,6 +66,19 @@ import unoConfig from "./uno.config";
 
 const isAnalyze = process.env.ANALYZE === "true" || process.env.ANALYZE === "1";
 const isProd = process.env.NODE_ENV === "production";
+
+const PRODUCTION_BRANCH = "main";
+
+// Workers Builds のプレビュービルド(本番ブランチ以外)でだけ CSP を有効にして、違反を事前に確認する
+const isPreviewBuild =
+  process.env.WORKERS_CI === "1" &&
+  process.env.WORKERS_CI_BRANCH !== PRODUCTION_BRANCH;
+
+// 設定が異なるビルド同士で増分ビルドのキャッシュを壊し合わないよう、プレビューでは別ディレクトリを使う
+const PREVIEW_CACHE_DIR = "./node_modules/.astro-preview/";
+
+// 本番ビルドでは console.log / console.debug の呼び出しを除去する
+const REMOVED_CONSOLE_METHODS = ["console.log", "console.debug"];
 
 const remarkEmbedderCache = createCache(
   "./node_modules/.astro/remark-embedder.json",
@@ -89,6 +101,10 @@ export default defineConfig({
     },
   }),
   session: false,
+  ...(isPreviewBuild && { cacheDir: PREVIEW_CACHE_DIR }),
+  security: {
+    csp: isPreviewBuild,
+  },
   trailingSlash: "never",
   compressHTML: "jsx",
   build: {
@@ -158,6 +174,11 @@ export default defineConfig({
   vite: {
     build: {
       cssMinify: "lightningcss",
+      ...(isProd && {
+        rolldownOptions: {
+          treeshake: { manualPureFunctions: REMOVED_CONSOLE_METHODS },
+        },
+      }),
     },
     css: {
       transformer: "lightningcss",
@@ -166,10 +187,6 @@ export default defineConfig({
       },
     },
     plugins: [
-      isProd &&
-        removeConsole({
-          includes: ["log", "debug"],
-        }),
       isAnalyze &&
         visualizer({
           filename: "stats.html",
