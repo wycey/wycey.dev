@@ -28,11 +28,11 @@
     "extends @wycey/browserslist-config"
   ],
   "dependencies": {
-    "@astrojs/cloudflare": "14.4.9",
+    "@astrojs/cloudflare": "14.4.10",
     "@astrojs/markdown-remark": "7.3.10",
     "@astrojs/react": "7.1.9",
-    "@astrojs/rss": "4.0.19",
-    "@astrojs/sitemap": "3.7.6",
+    "@astrojs/rss": "4.0.20",
+    "@astrojs/sitemap": "3.7.7",
     "@astrojs/solid-js": "7.1.6",
     "@base-ui/react": "^1.9.0",
     "@dicebear/core": "^11.0.0",
@@ -47,7 +47,7 @@
     "@sentry/astro": "^11.18.0",
     "@sentry/cloudflare": "^11.18.0",
     "@solid-primitives/media": "^2.3.6",
-    "astro": "7.4.13",
+    "astro": "7.4.14",
     "astro-expressive-code": "^0.44.4",
     "astro-seo": "^1.2.0",
     "astro-typed-links": "^2.0.0",
