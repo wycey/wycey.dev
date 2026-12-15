@@ -71,7 +71,7 @@
   },
   "devDependencies": {
     "@astrojs/ts-content-mapper": "^0.2.0",
-    "@astrojs/ts-plugin": "1.11.0",
+    "@astrojs/ts-plugin": "1.11.1",
     "@iconify-json/lucide": "^1.2.159",
     "@ljoss/rehype-figure-caption": "^1.0.0",
     "@myriaddreamin/rehype-typst": "^0.7.0",
