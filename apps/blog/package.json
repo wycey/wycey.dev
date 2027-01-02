@@ -47,7 +47,7 @@
     "@sentry/astro": "^11.18.0",
     "@sentry/cloudflare": "^11.18.0",
     "@solid-primitives/media": "^2.3.6",
-    "astro": "7.5.3",
+    "astro": "7.5.5",
     "astro-expressive-code": "^0.44.4",
     "astro-seo": "^1.2.0",
     "astro-typed-links": "^2.0.0",
